@@ -1,62 +1,117 @@
+#Requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$Version = '0.1.0-alpha.1',
-    [string]$Repository = 'Justhateme0/RustFox'
+    [ValidatePattern('^\d+\.\d+\.\d+(-[a-zA-Z0-9.]+)?$')]
+    [string] $Version = '0.2.0',
+    [switch] $VerifyOnly
 )
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$tag = "v$Version"
 $root = Split-Path -Parent $PSScriptRoot
-$dist = Join-Path $root 'dist'
-$installer = Join-Path $dist "RustFox-$Version-win64-setup.exe"
-$sums = Join-Path $dist 'SHA256SUMS.txt'
+$repo = 'Justhateme0/RustFox'
+$tag = "v$Version"
+$installer = Get-Item -LiteralPath "$root/dist/RustFox-$Version-win64-setup.exe"
+$sums = Get-Item -LiteralPath "$root/dist/SHA256SUMS.txt"
+$artifacts = @($installer, $sums)
 
-if (-not (Test-Path -LiteralPath $installer)) { throw "Не найден установщик $installer" }
-if (-not (Test-Path -LiteralPath $sums)) { throw "Не найден $sums" }
-
-$expected = ((Get-Content -LiteralPath $sums -Raw) -split '\s+')[0].ToLowerInvariant()
-$actual = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($expected -ne $actual) { throw 'SHA256SUMS.txt не соответствует установщику' }
-
-& gh auth status
-if ($LASTEXITCODE -ne 0) { throw 'gh не авторизован' }
-
-$branch = (& git branch --show-current).Trim()
-if ($branch -ne 'main') { throw "Ожидалась ветка main, получена $branch" }
-$status = (& git status --porcelain | Out-String).Trim()
-if ($status) { throw 'Рабочее дерево должно быть чистым перед публикацией' }
-$commit = (& git rev-parse HEAD).Trim()
-$remote = (& git remote get-url origin).Trim()
-if ($remote -notmatch 'Justhateme0/RustFox') { throw "Неожиданный origin $remote" }
-
-$tagExists = & git tag --list $tag
-if (-not $tagExists) {
-    & git tag -a $tag -m "RustFox $tag"
-    if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать тег' }
-    & git push origin $tag
-    if ($LASTEXITCODE -ne 0) { throw 'Не удалось отправить тег' }
-} else {
-    $tagCommit = (& git rev-list -n 1 $tag).Trim()
-    if ($tagCommit -ne $commit) { throw "Тег $tag указывает на другой коммит" }
+function Invoke-ReleaseCommand {
+    param([string] $Program, [string[]] $Arguments)
+    $result = & $Program @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "$Program $($Arguments[0]) failed ($LASTEXITCODE)" }
+    $result
 }
 
-$release = & gh release view $tag --repo $Repository --json isDraft,isPrerelease,url 2>$null
-if ($LASTEXITCODE -ne 0) {
-    & gh release create $tag --repo $Repository --target $commit --title "RustFox $tag" --notes-file (Join-Path $root 'RELEASE.md') --draft --prerelease --latest=false
-    if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать GitHub release' }
+function Get-ReleaseRecord {
+    $id = Invoke-ReleaseCommand gh @(
+        'api', "repos/$repo/releases?per_page=100", '--paginate',
+        '--jq', ".[] | select(.tag_name == `"$tag`") | .id"
+    )
+    if ($id) {
+        if (@($id).Count -ne 1) { throw "Ambiguous releases for $tag" }
+        Invoke-ReleaseCommand gh @('api', "repos/$repo/releases/$id") | ConvertFrom-Json
+    }
 }
 
-& gh release upload $tag $installer $sums --repo $Repository --clobber
-if ($LASTEXITCODE -ne 0) { throw 'Не удалось загрузить файлы релиза' }
+function Assert-ReleaseAsset($Asset, $File) {
+    $digest = 'sha256:' + (Get-FileHash -LiteralPath $File.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    if (!$Asset -or $Asset.state -ne 'uploaded' -or $Asset.size -ne $File.Length -or $Asset.digest -ne $digest) {
+        throw "Asset mismatch for $($File.Name). Inspect the release before retrying."
+    }
+}
 
-$api = & gh api "repos/$Repository/releases/tags/$tag"
-$data = $api | ConvertFrom-Json
-if (-not $data.is_draft -or -not $data.prerelease) { throw 'GitHub release имеет неправильный статус' }
-$asset = $data.assets | Where-Object { $_.name -eq (Split-Path $installer -Leaf) }
-if (-not $asset -or $asset.size -le 0) { throw 'Установщик не найден среди assets' }
+function Test-ReleaseFiles($Record) {
+    if (!$Record -or !$Record.prerelease -or $Record.tag_name -ne $tag -or $Record.assets.Count -ne 2) {
+        throw "Expected a pre-release for $tag with exactly two assets"
+    }
+    foreach ($file in $artifacts) {
+        $asset = $Record.assets | Where-Object name -eq $file.Name
+        Assert-ReleaseAsset $asset $file
+    }
+}
 
-& gh release edit $tag --repo $Repository --draft=false --prerelease=true --latest=false
-if ($LASTEXITCODE -ne 0) { throw 'Не удалось опубликовать prerelease' }
-Write-Output "Опубликован $tag в https://github.com/$Repository/releases/tag/$tag"
+$hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Content $sums.FullName -Raw).Trim() -cne "$hash  $($installer.Name)") {
+    throw 'Installer and SHA256SUMS.txt differ'
+}
+if ((Invoke-ReleaseCommand gh @('api', 'user', '--jq', '.login')) -ne 'Justhateme0') {
+    throw 'Switch gh to Justhateme0 first'
+}
 
+$release = Get-ReleaseRecord
+if ($VerifyOnly -or ($release -and !$release.draft)) {
+    Test-ReleaseFiles $release
+    Write-Output "Verified $tag (draft=$($release.draft)) $($release.html_url)"
+    return
+}
+
+Push-Location $root
+try {
+    if ((Invoke-ReleaseCommand git @('branch', '--show-current')) -ne 'main' -or
+        (Invoke-ReleaseCommand git @('status', '--porcelain')) -or
+        (Invoke-ReleaseCommand git @('remote', 'get-url', 'origin')) -notin @(
+            "https://github.com/$repo.git", "git@github.com:$repo.git"
+        )) {
+        throw 'Expected a clean main branch on the RustFox repository'
+    }
+    $commit = Invoke-ReleaseCommand git @('rev-parse', 'HEAD')
+    $remoteCommit = Invoke-ReleaseCommand gh @('api', "repos/$repo/commits/main", '--jq', '.sha')
+    if ($commit -ne $remoteCommit) { throw 'Push main before publishing' }
+    if (!(Invoke-ReleaseCommand git @('tag', '--list', $tag))) {
+        Invoke-ReleaseCommand git @('tag', '-a', $tag, '-m', "RustFox $tag", $commit)
+    }
+    if ((Invoke-ReleaseCommand git @('rev-list', '-n', '1', $tag)) -ne $commit) {
+        throw "$tag belongs to a different commit"
+    }
+    Invoke-ReleaseCommand git @('push', 'origin', "refs/tags/$tag")
+    if (!$release) {
+        Invoke-ReleaseCommand gh @(
+            'release', 'create', $tag, '--repo', $repo, '--verify-tag',
+            '--target', $commit, '--title', "RustFox $tag", '--notes-file', "$root/RELEASE.md",
+            '--draft', '--prerelease', '--latest=false'
+        )
+        $release = Get-ReleaseRecord
+    }
+    if (!$release -or !$release.draft -or !$release.prerelease) { throw 'Expected a pre-release draft' }
+    foreach ($file in $artifacts) {
+        $asset = $release.assets | Where-Object name -eq $file.Name
+        if ($asset) {
+            Assert-ReleaseAsset $asset $file
+        } else {
+            Invoke-ReleaseCommand gh @('release', 'upload', $tag, $file.FullName, '--repo', $repo)
+        }
+    }
+    $draft = Get-ReleaseRecord
+    Test-ReleaseFiles $draft
+    if (!$draft.draft -or $draft.id -ne $release.id) { throw 'Draft changed during upload' }
+    Invoke-ReleaseCommand gh @(
+        'api', '--method', 'PATCH', "repos/$repo/releases/$($draft.id)",
+        '-F', 'draft=false', '-F', 'prerelease=true', '-f', 'make_latest=false', '--silent'
+    )
+    $published = Get-ReleaseRecord
+    Test-ReleaseFiles $published
+    if ($published.draft) { throw 'Release is still a draft' }
+    Write-Output $published.html_url
+} finally {
+    Pop-Location
+}

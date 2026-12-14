@@ -5,11 +5,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$stage = Join-Path $Firefox 'obj-firefox/dist/rustfox-release'
+$stage = Join-Path $Firefox 'obj-firefox/dist/rustfox-02-final'
 $work = Join-Path $root 'work'
 $payload = Join-Path $work 'payload'
 $dist = Join-Path $root 'dist'
-$tag = 'RustFox-0.1.0-alpha.1-win64'
+$tag = 'RustFox-0.2.0-win64'
 $exe = Join-Path $dist "$tag-setup.exe"
 $plugins = Join-Path (Resolve-Path $Firefox) 'other-licenses/nsis/Plugins'
 $nsis = Join-Path $MozState 'nsis/makensis.exe'
@@ -22,6 +22,12 @@ foreach ($name in 'firefox.exe','xul.dll','omni.ja','browser/omni.ja','applicati
 $meta = (Get-Item "$stage/firefox.exe").VersionInfo
 if ($meta.ProductName -ne 'RustFox' -or $meta.CompanyName -ne '#liquidated') { throw 'Unbranded application' }
 if (!(Select-String -Quiet -Path "$stage/application.ini" -Pattern '^CodeName=RustFox$')) { throw 'Unexpected package' }
+foreach ($file in Get-ChildItem "$root/overlay" -Recurse -File) {
+    $relative = [IO.Path]::GetRelativePath("$root/overlay", $file.FullName)
+    if ((Get-FileHash $file.FullName).Hash -ne (Get-FileHash -LiteralPath (Join-Path $Firefox $relative)).Hash) {
+        throw "Source mismatch: $relative"
+    }
+}
 New-Item $dist, $work -ItemType Directory -Force | Out-Null
 Copy-Item -LiteralPath $stage -Destination $payload -Recurse
 Copy-Item "$root/LICENSE","$root/SOURCE.txt" -Destination $payload
@@ -36,6 +42,7 @@ $remove = foreach ($file in $files) {
     if ($relative -notmatch '^[a-zA-Z0-9._\\ -]+$' -or $relative -match '\.(sqlite|pdb|log|key|pem)$|^(profiles?|user\.js|prefs\.js)') { throw "Unexpected file $relative" }
     if ($relative -ne 'firefox.exe') { 'Delete "$INSTDIR\' + $relative + '"' }
 }
+$remove += 'IfErrors locked'
 $remove += Get-ChildItem -LiteralPath $payload -Recurse -Directory | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object {
     'RMDir "$INSTDIR\' + [IO.Path]::GetRelativePath($payload,$_.FullName) + '"'
 }

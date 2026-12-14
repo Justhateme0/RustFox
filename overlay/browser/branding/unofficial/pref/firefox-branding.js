@@ -32,4 +32,15 @@ pref("app.update.badgeWaitTime", 0);
 pref("devtools.selfxss.count", 5);
 
 pref("browser.rustfox.material", true);
+pref("browser.rustfox.memory.mode", "balanced");
+pref("browser.rustfox.version", "0.2.0");
+pref("browser.rustfox.updates.enabled", false);
+pref("app.releaseNotesURL", "https://github.com/Justhateme0/RustFox/releases/tag/v0.2.0");
+pref("browser.sessionstore.restore_on_demand", true);
 pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", true);
+
+// Reserve one spare content process and reuse only compatible site pools.
+pref("dom.ipc.processPrelaunch.fission.number", 1);
+pref("dom.ipc.processCount.webIsolated", 2);
+pref("dom.memory.memory_pressure_on_background", 1);
+pref("image.mem.surfacecache.min_expiration_ms", 30000);

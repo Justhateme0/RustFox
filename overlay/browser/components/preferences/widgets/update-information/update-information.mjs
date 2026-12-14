@@ -11,6 +11,8 @@ class UpdateInformation extends MozLitElement {
     distribution: { type: String },
     distributionId: { type: String },
     releaseNotesURL: { type: String },
+    checkStatus: { state: true },
+    newVersion: { state: true },
   };
 
   constructor() {
@@ -65,6 +67,25 @@ class UpdateInformation extends MozLitElement {
     </div>`;
   }
 
+  async checkUpdates() {
+    if (this.checkStatus === "rustfox-release-checking") {
+      return;
+    }
+    this.checkStatus = "rustfox-release-checking";
+    this.newVersion = null;
+    try {
+      const { checkForUpdate } = ChromeUtils.importESModule(
+        "moz-src:///browser/components/tabbrowser/RustFoxUpdates.sys.mjs"
+      );
+      this.newVersion = await checkForUpdate();
+      this.checkStatus = this.newVersion
+        ? "rustfox-new-version"
+        : "rustfox-release-current";
+    } catch {
+      this.checkStatus = "rustfox-release-error";
+    }
+  }
+
   render() {
     return html`
       <link
@@ -78,10 +99,15 @@ class UpdateInformation extends MozLitElement {
       <moz-box-item>
         <div class="text-container">
           ${this.labelTemplate()} ${this.descriptionTemplate()}
-          ${Services.prefs.getBoolPref("browser.rustfox.material", false)
-            ? html`<span data-l10n-id="trademarkInfo"></span>`
+          <span data-l10n-id="rustfox-version"></span>
+          ${this.checkStatus
+            ? html`<div role="status" data-l10n-id=${this.checkStatus}
+                data-l10n-args=${JSON.stringify({ version: this.newVersion || "" })}></div>`
             : ""}
         </div>
+        <moz-button slot="actions" data-l10n-id="rustfox-release-check"
+          ?disabled=${this.checkStatus === "rustfox-release-checking"}
+          @click=${this.checkUpdates}></moz-button>
       </moz-box-item>
     `;
   }

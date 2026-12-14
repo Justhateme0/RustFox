@@ -1,0 +1,9 @@
+[package]
+name = "rustfox_memory"
+version = "0.2.0"
+authors = ["#liquidated"]
+edition = "2021"
+license = "MPL-2.0"
+
+[lib]
+path = "src/lib.rs"

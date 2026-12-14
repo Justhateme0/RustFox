@@ -1,93 +1,77 @@
 <p align="center">
-  <img src="branding/rustfox.svg" width="112" alt="RustFox">
+  <img src="branding/rustfox.svg" width="108" alt="RustFox">
 </p>
 
 <h1 align="center">RustFox</h1>
-
-<p align="center">Firefox с новой айдентикой, Material-палитрой и самостоятельным установщиком для Windows</p>
-
+<p align="center"><b>Windows x64 · 0.2.0 Preview · #liquidated</b></p>
 <p align="center">
-  <a href="https://github.com/Justhateme0/RustFox/releases"><img src="https://img.shields.io/github/v/release/Justhateme0/RustFox?include_prereleases&label=релиз" alt="релиз"></a>
-  <a href="https://github.com/Justhateme0/RustFox/releases"><img src="https://img.shields.io/github/downloads/Justhateme0/RustFox/total?label=загрузки" alt="загрузки"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="MPL-2.0"></a>
+  <a href="https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/RustFox-0.2.0-win64-setup.exe"><b>Скачать / Download</b></a> ·
+  <a href="https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256</a> ·
+  <a href="#english">English</a> ·
+  <a href="MEMORY.md">Тесты / Benchmarks</a>
 </p>
 
-<p align="center"><b>Автор и визуальное направление — #liquidated</b></p>
-
-![RustFox tour](assets/rustfox-tour.gif)
+![RustFox in light, dark and private browsing modes](assets/rustfox-tour.gif)
 
 ## Русский
 
-RustFox — независимая сборка Firefox для Windows x64. В проекте переосмыслены логотип, стартовая страница, цвета интерфейса, окна приватного просмотра и мастер установки. Основа браузера и сторонние компоненты сохраняют свои исходные лицензии.
+RustFox — независимая сборка Firefox с темами в стиле Material, собственными страницами новой вкладки и приватного просмотра. В версии 0.2.0 за выбор фоновых страниц для выгрузки отвечает [модуль на Rust](overlay/browser/components/tabbrowser/rustfox_memory/src/lib.rs). Движок Gecko, JavaScript и расширения Firefox остаются на месте.
 
-### Предрелиз v0.1.0-alpha.1
+### Как настроить память
 
-- Material-палитра RustFox для светлой и тёмной темы
-- новый логотип и набор иконок
-- отдельная страница новой вкладки
-- русский установщик без прав администратора
-- отдельная папка программы и профиль RustFox
-- ярлыки в меню «Пуск» и на рабочем столе
-- отдельное приватное окно
+Откройте `about:preferences#tabsBrowsing` и найдите **Performance → Memory saver**.
 
-[Скачать установщик](https://github.com/Justhateme0/RustFox/releases/download/v0.1.0-alpha.1/RustFox-0.1.0-alpha.1-win64-setup.exe) · [SHA256SUMS.txt](https://github.com/Justhateme0/RustFox/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) · [все релизы](https://github.com/Justhateme0/RustFox/releases)
+| Режим | Когда вкладка может выгрузиться |
+| --- | --- |
+| **Balanced** · по умолчанию | Через 10 минут в фоне, если браузер выделил от 1 ГиБ частной памяти. От 1,5 ГиБ достаточно 5 минут. |
+| **Eco** | Через 3 минуты в фоне при расходе от 704 МиБ. Предзагрузка новой вкладки отключена. |
+| **Performance** | Остаётся штатная реакция Firefox на нехватку памяти. |
 
-### Установка
+Для почты или редактора выберите **Always keep this tab active** в меню вкладки. RustFox также проверяет ввод, воспроизведение медиа, активные звонки и другие признаки работы страницы. При возврате на выгруженную вкладку сайт загружается заново. Для важных несохранённых данных используйте ручное исключение.
 
-Скачайте установщик со страницы релиза и запустите его. RustFox ставится в %LOCALAPPDATA%\Programs\RustFox, не требует прав администратора и создаёт отдельный профиль в %APPDATA%\RustFox\Profile.
+В `about:unloads` видны режим, объём выделенной частной памяти и число выгрузок за сеанс. Этот счётчик памяти отличается от физической RAM в диспетчере задач. [Результаты и методика измерений](MEMORY.md).
 
-Удаление доступно через «Параметры Windows» или файл Uninstall.exe. Профиль сохраняется при удалении. Сборка пока не подписана цифровым сертификатом, поэтому SmartScreen может показать предупреждение. Сверяйте SHA-256 с SHA256SUMS.txt.
+### Установка и обновление
 
-### Обновления
+1. Скачайте [установщик для Windows x64](https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/RustFox-0.2.0-win64-setup.exe) и сверьте хеш с [SHA256SUMS.txt](https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/SHA256SUMS.txt). Браузер и установщик пока без цифровой подписи. SmartScreen может показать предупреждение.
+2. Если уже установили RustFox, закройте его и удалите предыдущую сборку через параметры Windows. Профиль сохранится.
+3. Запустите мастер и открывайте RustFox через созданный ярлык. Интерфейс браузера на английском, установщик на русском. Права администратора не нужны.
 
-Автоматическое обновление отключено для этой независимой сборки. Для обновления скачайте новый установщик со страницы GitHub и установите его после удаления предыдущей версии через стандартный деинсталлятор.
+В **Settings → About** можно проверить релизы GitHub и включить проверку при запуске. По умолчанию она выключена. Обновления устанавливаются вручную.
 
 ## English
 
-RustFox is an independent Firefox build for Windows x64. It gives the browser a new visual identity, start page, light and dark Material-inspired color systems, private browsing artwork, and a dedicated installer. Firefox and third-party components keep their original licenses.
+RustFox is an independent Firefox build for Windows with Material-inspired light and dark themes, a custom new tab page and private browsing artwork. In 0.2.0 a [Rust module](overlay/browser/components/tabbrowser/rustfox_memory/src/lib.rs) ranks idle tabs. Firefox still provides Gecko, JavaScript and extension support.
 
-### Pre-release v0.1.0-alpha.1
+### Memory saver
 
-- RustFox light and dark color systems
-- new logo and icon family
-- custom new-tab page
-- Russian installer with per-user installation
-- separate RustFox application folder and profile
-- Start menu and desktop shortcuts
-- separate private browsing executable
+Open `about:preferences#tabsBrowsing` and choose **Performance → Memory saver**.
 
-[Download the installer](https://github.com/Justhateme0/RustFox/releases/download/v0.1.0-alpha.1/RustFox-0.1.0-alpha.1-win64-setup.exe) · [SHA256SUMS.txt](https://github.com/Justhateme0/RustFox/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) · [all releases](https://github.com/Justhateme0/RustFox/releases)
+| Mode | When a background tab becomes eligible |
+| --- | --- |
+| **Balanced** · default | After 10 minutes at 1 GiB of private committed memory or 5 minutes at 1.5 GiB. |
+| **Eco** | After 3 minutes at 704 MiB. Skips new tab preloading. |
+| **Performance** | Leaves low-memory handling to Firefox. |
 
-### Installation
+Right-click a tab and choose **Always keep this tab active** for mail, editors and important drafts. RustFox checks for edits, playback and active calls. Unloaded pages reload when selected. Keep important unsaved work on a protected tab.
 
-Download the installer from the release page and run it. RustFox installs per user under %LOCALAPPDATA%\Programs\RustFox and stores its profile under %APPDATA%\RustFox\Profile.
+Visit `about:unloads` to see your mode, private committed memory and session unload count. The [benchmark notes](MEMORY.md) distinguish this counter from physical RAM.
 
-Use Windows Settings or Uninstall.exe to remove it. The profile is kept during uninstall. The build is currently unsigned, so Windows SmartScreen may show a warning. Verify the SHA-256 value in SHA256SUMS.txt.
+### Install and update
 
-### Updates
+Download the [Windows installer](https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/RustFox-0.2.0-win64-setup.exe) and compare its hash with [SHA256SUMS.txt](https://github.com/Justhateme0/RustFox/releases/download/v0.2.0/SHA256SUMS.txt). The browser and installer are unsigned. Windows SmartScreen may show a warning.
 
-Automatic updates are disabled for this independent build. Download a newer installer from GitHub and use the existing uninstaller before installing it.
+Close and uninstall a previous RustFox build from Windows Settings first. The uninstaller keeps your profile. Run the Russian-language setup wizard and launch the English-language browser from its shortcut. No administrator access is required.
 
-## Build from source
+**Settings → About** can check GitHub for updates. Startup checks are optional and off by default. Install each update manually.
 
-The repository contains the exact branding overlay, build configuration, installer definition, and packaging scripts. You need Windows x64, MozillaBuild, Visual Studio Build Tools with the C++ workload, Windows SDK, and Node.js.
+| Windows | Path |
+| --- | --- |
+| Application | `%LOCALAPPDATA%\Programs\RustFox` |
+| Profile used by shortcuts | `%APPDATA%\RustFox\Profile` |
 
-~~~powershell
-git clone https://github.com/mozilla-firefox/firefox.git C:\src\firefox
-Set-Location C:\src\firefox
-git fetch --depth 1 origin (Get-Content D:\rustfox-release\UPSTREAM)
-git checkout --detach FETCH_HEAD
-Copy-Item D:\rustfox-release\overlay\* . -Recurse -Force
-Copy-Item D:\rustfox-release\mozconfig .mozconfig -Force
-python3 mach configure
-python3 mach build
-Set-Location D:\rustfox-release
-.\scripts\Package.ps1 -Firefox C:\src\firefox -MozState D:\mozbuild-state
-~~~
+### Source and license
 
-Package.ps1 validates the pinned revision, stages the browser, adds license files and the Microsoft Visual C++ runtime, creates the NSIS installer, and writes SHA256SUMS.txt. See BUILD.md for the maintainer flow and RELEASE.md for this prerelease.
+[Build instructions](BUILD.md) · [Release notes](RELEASE.md) · [Firefox revision](UPSTREAM) · [Source notices](SOURCE.txt) · [MPL 2.0](LICENSE)
 
-## License
-
-RustFox changes are distributed under MPL 2.0. Firefox and third-party components retain their own licenses. See LICENSE and SOURCE.txt.
-
+Apply `overlay/` to the pinned Firefox source tree. Mozilla and third-party components retain their original licenses. Mozilla does not publish RustFox.

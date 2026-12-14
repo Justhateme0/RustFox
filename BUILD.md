@@ -1,17 +1,25 @@
-# Сборка и публикация
+# Сборка RustFox 0.2.0 для Windows x64
 
-## Подготовка
+Для сборки нужны PowerShell 7, MozillaBuild, Rust, инструменты C++ и Windows SDK. В примерах RustFox находится в `D:\rustfox-release`, а отдельная чистая копия Firefox — в `D:\mozilla-source\firefox`. Версию Firefox задаёт файл [UPSTREAM](UPSTREAM).
 
-1. Установите MozillaBuild, Visual Studio Build Tools с workload Desktop development with C++, Windows SDK и Node.js.
-2. Создайте чистую копию Firefox на ревизии из UPSTREAM.
-3. Скопируйте содержимое overlay поверх исходников и положите mozconfig как .mozconfig.
-4. Задайте одинаковый путь MOZBUILD_STATE_PATH для всех запусков MozillaBuild.
+## Исходники
 
-Не собирайте поверх рабочей копии с незакоммиченными изменениями. Нативная сборка использует много места и времени.
+Выполните из корня RustFox в PowerShell. Укажите свободный путь для Firefox.
 
-## Сборка
+~~~powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$src = 'D:\mozilla-source\firefox'
+if (Test-Path -LiteralPath $src) { throw "Choose a new directory" }
+git init $src
+git -C $src config core.autocrlf false
+git -C $src fetch --depth 1 https://github.com/mozilla-firefox/firefox.git (Get-Content UPSTREAM)
+git -C $src checkout --detach FETCH_HEAD
+Copy-Item -Path .\overlay\* -Recurse -Destination $src -Force
+Copy-Item -LiteralPath .\mozconfig -Destination "$src\mozconfig"
+~~~
 
-В окне MozillaBuild:
+В MozillaBuild задайте один каталог инструментов для всех шагов. При первой сборке выполните `python3 mach bootstrap --application-choice browser` из каталога Firefox. Проверьте, что bootstrap сохранил параметры `mozconfig`.
 
 ~~~bash
 export MOZBUILD_STATE_PATH=/d/mozbuild-state
@@ -19,29 +27,34 @@ cd /d/mozilla-source/firefox
 python3 mach configure
 python3 mach build
 cd obj-firefox
-"$MOZBUILD_STATE_PATH/mozmake/mozmake.exe" -s -C browser/installer stage-package MOZ_PKG_DIR=rustfox-release MOZ_PKG_FATAL_WARNINGS=1
+"$MOZBUILD_STATE_PATH/mozmake/mozmake.exe" -s -C browser/installer stage-package MOZ_PKG_DIR=rustfox-02-final MOZ_PKG_FATAL_WARNINGS=1
 ~~~
 
-Затем в PowerShell:
+## Проверка и упаковка
+
+Из Developer PowerShell для Visual Studio в корне RustFox можно запустить тесты алгоритма отдельно от браузера.
 
 ~~~powershell
-Set-Location D:\rustfox-release
+New-Item work -ItemType Directory -Force | Out-Null
+rustc --edition 2021 --test overlay/browser/components/tabbrowser/rustfox_memory/src/lib.rs -o work/memory-tests.exe
+.\work\memory-tests.exe
 .\scripts\Package.ps1 -Firefox D:\mozilla-source\firefox -MozState D:\mozbuild-state
+Get-FileHash .\dist\RustFox-0.2.0-win64-setup.exe
 ~~~
 
-Готовые файлы появятся в dist. Скрипт не перезаписывает существующую папку work\payload или установщик, чтобы случайная повторная упаковка не скрыла результат. Перед новым запуском перенесите старый dist и work\payload в архивную папку.
+Упаковка использует NSIS из `MOZBUILD_STATE_PATH`, x64 runtime из `vs\VC\Redist\MSVC` и плагины из исходников Firefox. Скрипт проверяет ревизию и содержимое overlay. Перед повторным запуском перенесите `dist` и `work\payload` в отдельный архив. Контрольная сумма относится к конкретному установщику.
 
-## Публикация
+В браузере проверьте три режима через `about:preferences#tabsBrowsing`, исключение из меню вкладки, возврат на выгруженную страницу и `about:unloads`. [Методика замера](MEMORY.md).
 
-Проверьте git diff --cached, git diff --cached --check, имя автора и контрольную сумму. Коммит должен содержать только изменения RustFox и автора Justhateme0.
+## Предрелиз
+
+Проверьте список файлов и автора коммитов. Опубликуйте проверенный коммит в `main`. Для публикации нужны GitHub CLI и аккаунт владельца проекта.
 
 ~~~powershell
-git add .
-git diff --cached --check
-git commit -m "Release RustFox v0.1.0-alpha.1"
-git push -u origin main
+git status --short
+git log -1 --format=fuller
 .\scripts\Publish.ps1
+.\scripts\Publish.ps1 -VerifyOnly
 ~~~
 
-Publish.ps1 создаёт тег и GitHub prerelease, загружает установщик и контрольную сумму, сверяет SHA-256 через GitHub API и публикует релиз. Для работы нужен gh auth login в аккаунте Justhateme0.
-
+Скрипт находит черновик по тегу и ID, догружает недостающие файлы и сверяет оба SHA-256 перед публикацией. Повторный запуск для опубликованной версии только проверяет файлы. При расхождении сборок проверьте артефакты и выпустите новую версию с новым тегом.
