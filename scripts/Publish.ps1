@@ -24,7 +24,7 @@ if ($LASTEXITCODE -ne 0) { throw 'gh не авторизован' }
 
 $branch = (& git branch --show-current).Trim()
 if ($branch -ne 'main') { throw "Ожидалась ветка main, получена $branch" }
-$status = (& git status --porcelain).Trim()
+$status = (& git status --porcelain | Out-String).Trim()
 if ($status) { throw 'Рабочее дерево должно быть чистым перед публикацией' }
 $commit = (& git rev-parse HEAD).Trim()
 $remote = (& git remote get-url origin).Trim()
