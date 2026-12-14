@@ -33,6 +33,18 @@ function Get-ReleaseRecord {
     }
 }
 
+function Wait-ReleaseRecord {
+    param([bool] $Draft, [int] $MinimumAssets = 0)
+    foreach ($delay in 0, 1, 2, 4, 8) {
+        if ($delay) { Start-Sleep -Seconds $delay }
+        $record = Get-ReleaseRecord
+        if ($record -and $record.draft -eq $Draft -and $record.assets.Count -ge $MinimumAssets) {
+            return $record
+        }
+    }
+    throw "GitHub has not returned the expected state for $tag. Retry Publish.ps1."
+}
+
 function Assert-ReleaseAsset($Asset, $File) {
     $digest = 'sha256:' + (Get-FileHash -LiteralPath $File.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     if (!$Asset -or $Asset.state -ne 'uploaded' -or $Asset.size -ne $File.Length -or $Asset.digest -ne $digest) {
@@ -90,7 +102,7 @@ try {
             '--target', $commit, '--title', "RustFox $tag", '--notes-file', "$root/RELEASE.md",
             '--draft', '--prerelease', '--latest=false'
         )
-        $release = Get-ReleaseRecord
+        $release = Wait-ReleaseRecord -Draft $true
     }
     if (!$release -or !$release.draft -or !$release.prerelease) { throw 'Expected a pre-release draft' }
     foreach ($file in $artifacts) {
@@ -101,14 +113,14 @@ try {
             Invoke-ReleaseCommand gh @('release', 'upload', $tag, $file.FullName, '--repo', $repo)
         }
     }
-    $draft = Get-ReleaseRecord
+    $draft = Wait-ReleaseRecord -Draft $true -MinimumAssets 2
     Test-ReleaseFiles $draft
     if (!$draft.draft -or $draft.id -ne $release.id) { throw 'Draft changed during upload' }
     Invoke-ReleaseCommand gh @(
         'api', '--method', 'PATCH', "repos/$repo/releases/$($draft.id)",
         '-F', 'draft=false', '-F', 'prerelease=true', '-f', 'make_latest=false', '--silent'
     )
-    $published = Get-ReleaseRecord
+    $published = Wait-ReleaseRecord -Draft $false -MinimumAssets 2
     Test-ReleaseFiles $published
     if ($published.draft) { throw 'Release is still a draft' }
     Write-Output $published.html_url
