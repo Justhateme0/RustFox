@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 80" fill="context-fill #361f19">
+  <title>RustFox</title>
+  <path fill-rule="evenodd" d="M3 73V7h29q25 0 25 22 0 15-13 20l16 24H41L27 52h-8v21Zm16-35h12q10 0 10-9t-10-9H19Z"/>
+  <path d="M63 24h15v28q0 9 8 9 10 0 10-12V24h15v49H97v-6q-5 7-16 7-18 0-18-20ZM116 67l7-10q8 6 16 6 7 0 7-4c0-7-28-3-28-20q0-16 21-16 12 0 21 6l-7 10q-8-5-14-5-6 0-6 4c0 6 28 3 28 20q0 16-22 16-14 0-23-7ZM169 36h-6V24h6V11h15v13h12v12h-12v19q0 9 12 5v12q-4 2-11 2-16 0-16-17ZM203 73V7h48v14h-32v14h27v14h-27v24Z"/>
+  <path fill-rule="evenodd" d="M276 23a26 25.5 0 1 1 0 51 26 25.5 0 1 1 0-51Zm0 13a11 12.5 0 1 0 0 25 11 12.5 0 1 0 0-25Z"/>
+  <path d="M292 24h17l8 13 8-13h17l-16 24 17 25h-18l-9-14-9 14h-17l17-25Z" transform="translate(10)"/>
+</svg>

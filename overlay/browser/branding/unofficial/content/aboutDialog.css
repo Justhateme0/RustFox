@@ -1,0 +1,37 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#aboutDialogContainer {
+  color-scheme: light dark;
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    background-color: light-dark(#fff4ec, #211a18);
+    color: light-dark(#39221c, #ffede5);
+  }
+}
+
+#leftBox {
+  background-image: url("chrome://branding/content/about-logo.svg");
+  background-position: center;
+  background-size: 154px;
+  margin: 0;
+}
+
+#rightBox {
+  margin: 28px 32px 12px 0;
+  background-size: auto 44px;
+  padding-top: 56px;
+}
+
+#bottomBox {
+  padding: 18px 10px;
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    background-color: light-dark(#f9e3d5, #372924);
+  }
+}
+
+#trademark {
+  text-align: center;
+  margin: 12px 0 0;
+  font-weight: var(--font-weight-bold);
+}

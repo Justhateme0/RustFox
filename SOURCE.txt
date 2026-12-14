@@ -1,0 +1,19 @@
+RustFox 0.1.0-alpha.1 for Windows x64
+Build and interface by #liquidated
+
+Source code for this release
+https://github.com/Justhateme0/RustFox/tree/v0.1.0-alpha.1
+
+Firefox source tree
+https://github.com/mozilla-firefox/firefox/tree/a032356c115b51a4e98c62fa6dbb313abd4700f5
+
+Copy the overlay directory contents onto that Firefox revision to obtain
+the modified source. See the repository README for build instructions.
+Mozilla Public License 2.0 applies to the covered source. See LICENSE and
+about:license for the license text and third-party notices.
+Firefox and Mozilla are trademarks of the Mozilla Foundation.
+This is an independent build. Mozilla does not publish RustFox.
+Microsoft Visual C++ runtime components are distributed with this build
+under Microsoft's redistribution terms.
+
+Updates are manual. Check https://github.com/Justhateme0/RustFox/releases

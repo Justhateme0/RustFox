@@ -1,0 +1,6 @@
+* text=auto eol=lf
+overlay/** -text
+*.png binary
+*.webp binary
+*.ico binary
+*.bmp binary

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>RustFox</title>
+  <defs>
+    <linearGradient id="fur" x1="0.32" x2="0.65" y1="0" y2="1">
+      <stop stop-color="#ff923b"/>
+      <stop offset=".58" stop-color="#f9541c"/>
+      <stop offset="1" stop-color="#bd2915"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fur)" d="M5 16Q4 4 15 9L46 25Q64 20 82 25L113 9Q124 4 123 16L117 58L125 73Q128 80 121 84L73 118Q64 124 55 118L7 84Q0 80 3 73L11 58Z"/>
+  <path fill="#862611" d="M17 23L38 34Q25 39 21 51ZM111 23L90 34Q103 39 107 51Z"/>
+  <path fill="#fff2d6" d="M5 81Q20 61 43 70Q54 74 64 95Q74 74 85 70Q108 61 123 81Q101 88 78 111Q64 127 50 111Q27 88 5 81"/>
+  <path fill="#381910" d="M28 52Q48 52 51 68Q33 68 28 52M100 52Q80 52 77 68Q95 68 100 52M54 96Q52 91 58 91H70Q76 91 74 96L68 103Q64 107 60 103Z"/>
+</svg>

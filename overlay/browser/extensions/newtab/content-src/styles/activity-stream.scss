@@ -1,0 +1,327 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+@import "./normalize";
+@import "./variables";
+@import "./theme";
+@import "./icons";
+@import "./mixins";
+
+:root {
+  font-size: var(--font-size-root);
+  height: 100%;
+
+  &[lwt-newtab-brighttext] {
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
+
+#root {
+  position: relative;
+}
+
+body {
+  background-color: var(--newtab-background-color);
+  font-family: system-ui;
+  font-size: var(--font-size-root);
+
+  // rules for HNT wallpapers
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: var(--newtab-wallpaper-backgroundPosition);
+  background-attachment: fixed;
+  background-image: var(--newtab-wallpaper, ""), linear-gradient(to right, var(--newtab-wallpaper-color, ""), var(--newtab-wallpaper-color, ""));
+  overflow-y: auto;
+}
+
+h1,
+h2 {
+  font-weight: var(--font-weight);
+}
+
+.inner-border {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-small);
+  height: 100%;
+  inset-inline-start: 0;
+  pointer-events: none;
+  position: absolute;
+  inset-block-start: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.show-on-init {
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
+
+  &.on {
+    animation: fadeIn 0.2s;
+    opacity: 1;
+  }
+}
+
+.actions {
+  border-block-start: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 0;
+  padding: var(--space-large) var(--space-xlarge) 0;
+}
+
+// Default button (grey)
+.button,
+.actions button {
+  background-color: var(--newtab-button-secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-small);
+  color: inherit;
+  cursor: pointer;
+  margin-block-end: var(--space-large);
+  padding: var(--space-small) var(--space-xxlarge);
+  white-space: nowrap;
+
+  &:hover:not(.dismiss),
+  &:focus:not(.dismiss) {
+    box-shadow: $shadow-primary;
+    transition: box-shadow 150ms;
+  }
+
+  &.dismiss {
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+  }
+
+  // Blue button
+  &.primary,
+  &.done {
+    background-color: var(--newtab-primary-action-background);
+    border: solid 1px var(--newtab-primary-action-background);
+    color: var(--newtab-primary-element-text-color);
+    margin-inline-start: auto;
+  }
+}
+
+input {
+  &[type="text"],
+  &[type="search"] {
+    border-radius: var(--border-radius-small);
+  }
+}
+
+// The panel list custom element is still loading when the page first paints,
+// so its menu items, which should stay hidden until opened, briefly show. Hide
+// it until the element has loaded. We cannot fix this inside the component,
+// since that fix would be delayed by the same loading.
+panel-list:not(:defined) {
+  display: none;
+}
+
+// Opt-in for menus that are icon-free. A panel-list embedded by another
+// component may have icons; the default padding leaves room for them.
+.panel-list-no-icons panel-item::part(button) {
+  padding-inline-start: var(--space-medium);
+}
+
+// These styles are needed for -webkit-line-clamp to work correctly, so reuse
+// this class name while separately setting a clamp value via CSS or JS.
+.clamp {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+// Components
+// stylelint-disable no-invalid-position-at-import-rule
+@import "../components/ActivationWindowMessage/ActivationWindowMessage";
+@import "../components/A11yLinkButton/A11yLinkButton";
+@import "../components/Base/Base";
+@import "../components/Base/Grid";
+@import "../components/ErrorBoundary/ErrorBoundary";
+@import "../components/Logo/Logo";
+@import "../components/TopSites/TopSites";
+@import "../components/TopSitesHoverCard/TopSitesHoverCard";
+@import "../components/TopSiteWebNotification/TopSiteWebNotification";
+@import "../components/Sections/Sections";
+@import "../components/Spaces/Spaces";
+@import "../components/Search/Search";
+@import "../components/ContextMenu/ContextMenu";
+@import "../components/ConfirmDialog/ConfirmDialog";
+@import "../components/CustomizeMenu/CustomizeMenu";
+@import "../components/WallpaperCategories/WallpaperCategories";
+@import "../components/Weather/Weather";
+@import "../components/DownloadModalToggle/DownloadModalToggle";
+@import "../components/Card/Card";
+@import "../components/DiscoveryStreamAdmin/DiscoveryStreamAdmin";
+@import "../components/MoreRecommendations/MoreRecommendations";
+@import "../components/DiscoveryStreamBase/DiscoveryStreamBase";
+@import "../components/ModalOverlay/ModalOverlay";
+@import "../components/Notifications/Notifications";
+
+// Widget Components
+@import "../components/Widgets/Widgets";
+@import "../components/Widgets/WidgetWrapper";
+@import "../components/Widgets/WidgetCelebration";
+@import "../components/Widgets/Lists/Lists";
+@import "../components/Widgets/FocusTimer/FocusTimer";
+@import "../components/Widgets/Weather/Weather";
+@import "../components/Widgets/Clocks/Clocks";
+@import "../components/Widgets/Privacy/Privacy";
+@import "../components/Widgets/Crossword/Crossword";
+@import "../components/Widgets/PictureOfTheDay/PictureOfTheDay";
+@import "../components/Widgets/Horoscopes/Horoscopes";
+@import "../components/Widgets/Travel/Travel";
+@import "../components/Widgets/Solitaire/Solitaire";
+@import "../components/Widgets/WidgetAboutDialog";
+@import "../components/Widgets/RecentSearches/RecentSearches";
+@import "../components/Widgets/WeatherForecast/WeatherForecast";
+
+// Discovery Stream Components
+@import "../components/DiscoveryStreamComponents/CardGrid/CardGrid";
+@import "../components/DiscoveryStreamComponents/CardCarousel/CardCarousel";
+@import "../components/DiscoveryStreamComponents/CardSections/CardSections";
+@import "../components/DiscoveryStreamComponents/Highlights/Highlights";
+@import "../components/DiscoveryStreamComponents/HorizontalRule/HorizontalRule";
+@import "../components/DiscoveryStreamComponents/Navigation/Navigation";
+@import "../components/DiscoveryStreamComponents/SectionTitle/SectionTitle";
+@import "../components/DiscoveryStreamComponents/TopSites/TopSites";
+@import "../components/DiscoveryStreamComponents/DSLinkMenu/DSLinkMenu";
+@import "../components/DiscoveryStreamComponents/DSCard/DSCard";
+@import "../components/DiscoveryStreamComponents/DSContextFooter/DSContextFooter";
+@import "../components/DiscoveryStreamComponents/DSImage/DSImage";
+@import "../components/DiscoveryStreamImpressionStats/ImpressionStats";
+@import "../components/DiscoveryStreamComponents/DSEmptyState/DSEmptyState";
+@import "../components/DiscoveryStreamComponents/PrivacyLink/PrivacyLink";
+@import "../components/DiscoveryStreamComponents/TopicsWidget/TopicsWidget";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/FeatureHighlight";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/DownloadMobilePromoHighlight";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/FollowSectionButtonHighlight";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/WallpaperFeatureHighlight";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/WidgetsRowFeatureHighlight";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/OMCHighlightBody";
+@import "../components/DiscoveryStreamComponents/FeatureHighlight/OMCHighlightPopover";
+@import "../components/DiscoveryStreamComponents/TopicSelection/TopicSelection";
+@import "../components/DiscoveryStreamComponents/AdBanner/AdBanner";
+@import "../components/DiscoveryStreamComponents/AdBannerContextMenu/AdBannerContextMenu";
+@import "../components/DiscoveryStreamComponents/PromoCard/PromoCard";
+@import "../components/DiscoveryStreamComponents/SectionContextMenu/SectionContextMenu";
+@import "../components/DiscoveryStreamComponents/InterestPicker/InterestPicker";
+@import "../components/DiscoveryStreamComponents/TopicNavigation/TopicNavigation";
+@import "../components/DiscoveryStreamComponents/ReportContent/ReportContent";
+@import "../components/DiscoveryStreamComponents/PersonalizedCard/PersonalizedCard";
+@import "../components/MessageWrapper/MessageWrapper";
+
+// Nova Component Styles
+// @nova-cleanup(merge-styles): Fold TopSites, CardSections and DSCard into their
+// component SCSS and drop those three imports. Leave './nova/tokens' -- it is
+// generated by `mach buildtokens` and is gated on browser.nova.enabled, a
+// different pref, so it is not part of this cleanup.
+@import "./nova/tokens";
+@import "./nova/TopSites";
+@import "./nova/CardSections";
+@import "./nova/DSCard";
+
+// @experiment(remove) { bug 2069496 }
+// After nova/CardSections: reuses its nova-section-card-medium mixin, and the
+// cell overrides have to win over the story card rules.
+@import "../components/Widgets/WidgetsRowAd";
+
+// stylelint-enable no-invalid-position-at-import-rule
+
+@media (-moz-pref("browser.rustfox.material")) and (prefers-contrast: no-preference) and (forced-colors: none) {
+  :root:not([lwt-newtab], .lightWallpaper, .darkWallpaper) {
+    --newtab-background-color: light-dark(#fdefe6, #261b17);
+    --newtab-background-color-secondary: light-dark(#fffaf6, #392b26);
+    --newtab-text-primary-color: light-dark(#39211a, #ffede3);
+    --newtab-wordmark-color: light-dark(#3f2217, #ffede3);
+    --newtab-primary-action-background: light-dark(#a2380e, #ffb08b);
+    --color-accent-primary: light-dark(#a2380e, #ffb08b);
+    --color-accent-primary-hover: light-dark(#862c09, #ffc7ab);
+    --color-accent-primary-active: light-dark(#702107, #ffd8c5);
+    --focus-outline-color: light-dark(#a2380e, #ffb08b);
+    --card-background-color: light-dark(#fffaf6, #392b26);
+    --card-border-color: light-dark(#ecd9cc, #594338);
+    --panel-background-color: light-dark(#fff8f4, #312622);
+    --text-color: light-dark(#39211a, #ffede3);
+
+    body {
+      background-color: light-dark(#fdefe6, #261b17);
+    }
+
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: min(33.34vw, 52vh);
+      background: url("chrome://branding/content/rustfox-valley.webp") center bottom / 100% 100% no-repeat;
+      mask-image: linear-gradient(transparent, black 24%);
+      z-index: -1;
+      pointer-events: none;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: url("chrome://branding/content/rustfox-night.webp");
+      }
+    }
+
+    .nova-enabled.logo-in-content .logo-and-wordmark {
+      align-items: center;
+      margin-block-end: 1rem;
+
+      .wordmark {
+        width: clamp(8rem, 19vw, 12rem);
+        background-size: contain;
+        margin-inline-start: 0.75rem;
+        display: block;
+      }
+
+      .logo {
+        width: 5rem;
+        height: 5rem;
+        background-size: contain;
+      }
+    }
+
+    .search-wrapper moz-urlbar {
+      --toolbar-field-border-color: light-dark(#eacdbc, #604637);
+      --toolbar-field-border-color-focus: light-dark(#ac4118, #ffb08b);
+      --toolbar-field-background-color: light-dark(#fffcf9, #392b26);
+      --input-background-color: light-dark(#fffcf9, #392b26);
+      --urlbar-box-bgcolor: light-dark(#f7e1d4, #5c3c2b);
+      --urlbar-box-focus-bgcolor: light-dark(#f7e1d4, #5c3c2b);
+      --urlbar-background-color: light-dark(#fffcf9, #392b26);
+      --urlbar-background-color-focus: light-dark(#fffcf9, #392b26);
+      --urlbar-background-border-radius: 2rem;
+    }
+
+    .nova-enabled .top-site-outer .tile {
+      border-radius: 1.4rem;
+      background-color: light-dark(#fffcfa, #3b2e28);
+      box-shadow: 0 2px 6px light-dark(#6e311514, #110b0859);
+    }
+
+    .nova-enabled .top-site-outer:hover .tile {
+      background-color: light-dark(#ffe0ce, #61402e);
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/dist/
+/work/
+/branding/node_modules/
+/branding/out/
+/firefox/
+*.log
+*.pdb
+Thumbs.db
+.DS_Store
