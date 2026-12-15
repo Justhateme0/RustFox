@@ -1,4 +1,4 @@
-# Сборка RustFox 0.2.0 для Windows x64
+# Сборка RustFox 0.2.1 для Windows x64
 
 Для сборки нужны PowerShell 7, MozillaBuild, Rust, инструменты C++ и Windows SDK. В примерах RustFox находится в `D:\rustfox-release`, а отдельная чистая копия Firefox — в `D:\mozilla-source\firefox`. Версию Firefox задаёт файл [UPSTREAM](UPSTREAM).
 
@@ -27,7 +27,7 @@ cd /d/mozilla-source/firefox
 python3 mach configure
 python3 mach build
 cd obj-firefox
-"$MOZBUILD_STATE_PATH/mozmake/mozmake.exe" -s -C browser/installer stage-package MOZ_PKG_DIR=rustfox-02-final MOZ_PKG_FATAL_WARNINGS=1
+"$MOZBUILD_STATE_PATH/mozmake/mozmake.exe" -s -C browser/installer stage-package MOZ_PKG_DIR=rustfox-021 MOZ_PKG_FATAL_WARNINGS=1
 ~~~
 
 ## Проверка и упаковка
@@ -39,22 +39,28 @@ New-Item work -ItemType Directory -Force | Out-Null
 rustc --edition 2021 --test overlay/browser/components/tabbrowser/rustfox_memory/src/lib.rs -o work/memory-tests.exe
 .\work\memory-tests.exe
 .\scripts\Package.ps1 -Firefox D:\mozilla-source\firefox -MozState D:\mozbuild-state
-Get-FileHash .\dist\RustFox-0.2.0-win64-setup.exe
+Get-FileHash .\dist\RustFox-0.2.1-win64-setup.exe
 ~~~
 
-Упаковка использует NSIS из `MOZBUILD_STATE_PATH`, x64 runtime из `vs\VC\Redist\MSVC` и плагины из исходников Firefox. Скрипт проверяет ревизию и содержимое overlay. Перед повторным запуском перенесите `dist` и `work\payload` в отдельный архив. Контрольная сумма относится к конкретному установщику.
+Упаковка использует NSIS из `MOZBUILD_STATE_PATH`, x64 runtime из `vs\VC\Redist\MSVC` и плагины из исходников Firefox. Скрипт проверяет ревизию и содержимое overlay. Перед повторным запуском перенесите `dist` и `work\021\payload` в отдельный архив. Контрольная сумма относится к конкретному установщику.
 
 В браузере проверьте три режима через `about:preferences#tabsBrowsing`, исключение из меню вкладки, возврат на выгруженную страницу и `about:unloads`. [Методика замера](MEMORY.md).
 
-## Предрелиз
+## Ролик и релиз
 
-Проверьте список файлов и автора коммитов. Опубликуйте проверенный коммит в `main`. Для публикации нужны GitHub CLI и аккаунт владельца проекта.
+После упаковки соберите [видеопрезентацию](video/README.md). Для неё нужны Node.js, npm и FFmpeg с libx264. Запустите из корня репозитория в PowerShell 7.
 
 ~~~powershell
-git status --short
-git log -1 --format=fuller
+npm --prefix video ci --ignore-scripts
+npm --prefix video run render
+.\scripts\Checksums.ps1
+~~~
+
+Проверьте автора коммита, скриншоты, ролик, содержимое установщика и текст RELEASE.md. Для публикации из чистой ветки `main`, которая уже отправлена в Justhateme0/RustFox, владелец репозитория использует GitHub CLI.
+
+~~~powershell
 .\scripts\Publish.ps1
 .\scripts\Publish.ps1 -VerifyOnly
 ~~~
 
-Скрипт находит черновик по тегу и ID, догружает недостающие файлы и сверяет оба SHA-256 перед публикацией. Повторный запуск для опубликованной версии только проверяет файлы. При расхождении сборок проверьте артефакты и выпустите новую версию с новым тегом.
+Скрипт загружает установщик, MP4 и SHA256SUMS.txt в черновик. После сверки размеров и SHA-256 обычный релиз получает отметку Latest. Для тестовой версии укажите `-PreRelease` и её номер во всех шагах сборки. Скрипт не перезаписывает готовый релиз.

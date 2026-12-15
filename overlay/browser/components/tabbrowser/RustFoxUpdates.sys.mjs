@@ -7,7 +7,7 @@ import { setTimeout, clearTimeout } from "resource://gre/modules/Timer.sys.mjs";
 const API = "https://api.github.com/repos/Justhateme0/RustFox/releases";
 const PAGE = "https://github.com/Justhateme0/RustFox/releases";
 const PREF = "browser.rustfox.updates.";
-const CURRENT = Services.prefs.getStringPref("browser.rustfox.version", "0.2.0");
+const CURRENT = Services.prefs.getStringPref("browser.rustfox.version", "0.2.1");
 
 export function newestVersion(releases) {
   let newest = CURRENT;

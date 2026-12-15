@@ -240,8 +240,38 @@ export const RustFoxMemory = {
     return mode === "eco" ? 2 : Number(mode === "balanced");
   },
 
+  setMode(value) {
+    if (["performance", "balanced", "eco"].includes(value)) {
+      Services.prefs.setStringPref(MODE_PREF, value);
+    }
+  },
+
   totalBytes(info) {
     return info.children.reduce((sum, p) => sum + (p.memory || 0), info.memory || 0);
+  },
+
+  measureTabs(info, tabs) {
+    const memory = new Map(
+      [info, ...info.children].map(p => [p.pid, p.memory || 0])
+    );
+    // A non-remote tab is hosted by the browser. Account for it only once.
+    memory.delete(info.pid);
+    getAllProcesses(tabs, DefaultTabUnloaderMethods);
+    for (const row of tabs) {
+      row.exclusive = 0;
+      row.shared = 0;
+      for (const [pid, entry] of row.processes) {
+        const bytes = memory.get(pid) || 0;
+        const process = entry.entryToProcessMap;
+        process.memory = bytes;
+        if (process.tabSet.size === 1) {
+          row.exclusive += bytes;
+        } else {
+          row.shared += bytes / process.tabSet.size;
+        }
+      }
+      row.memory = row.exclusive + row.shared;
+    }
   },
 
   init() {
@@ -279,11 +309,14 @@ export const RustFoxMemory = {
       Services.obs.removeObserver(this, topic);
       return;
     }
-    if (this.mode === 2) {
-      for (const win of Services.wm.getEnumerator("navigator:browser")) {
-        if (win.gBrowser?.preloadedBrowser) {
-          lazy.NewTabPagePreloading.removePreloadedBrowser(win);
-        }
+    for (const win of Services.wm.getEnumerator("navigator:browser")) {
+      if (!win.gBrowser) {
+        continue;
+      }
+      if (!this.mode) {
+        lazy.NewTabPagePreloading.maybeCreatePreloadedBrowser(win);
+      } else if (this.mode === 2 && win.gBrowser.preloadedBrowser) {
+        lazy.NewTabPagePreloading.removePreloadedBrowser(win);
       }
     }
     this.schedule();
@@ -319,15 +352,21 @@ export const RustFoxMemory = {
     }
     this.running = true;
     try {
+      const now = Date.now();
+      if (mode === 1) {
+        for (const win of Services.wm.getEnumerator("navigator:browser")) {
+          lazy.NewTabPagePreloading.releaseUnused(win, now);
+        }
+      }
       const methods = DefaultTabUnloaderMethods;
       const tabs = Array.from(methods.iterateTabs()).filter(
         ({ tab }) => tab.linkedBrowser?.isConnected && !tab.hasAttribute("pending")
       );
-      const now = Date.now();
+      const grace = mode === 2 ? 120000 : 300000;
       if (
         tabs.length < 2 ||
-        !tabs.some(({ tab }) =>
-          !tab.selected && now - tab.lastAccessed >= 180000 && !tab.pinned
+        !tabs.some(
+          ({ tab }) => !tab.selected && now - tab.lastAccessed >= grace && !tab.pinned
         )
       ) {
         this.draining = false;
@@ -339,23 +378,13 @@ export const RustFoxMemory = {
       }
       // On Windows requestProcInfo returns private commit, not working set.
       this.lastMiB = Math.floor(this.totalBytes(info) / 1048576);
-      const memory = new Map(
-        [info, ...info.children].map(p => [p.pid, p.memory || 0])
-      );
-      getAllProcesses(tabs, methods);
+      // Tabs may disappear while the process snapshot is being collected.
+      if (tabs.some(({ tab }) => !tab.linkedBrowser?.isConnected || tab.closing)) {
+        return false;
+      }
+      this.measureTabs(info, tabs);
       const rows = [];
-      for (const { tab, processes } of tabs) {
-        let exclusive = 0;
-        let shared = 0;
-        for (const [pid, entry] of processes) {
-          const bytes = memory.get(pid) || 0;
-          const count = entry.entryToProcessMap.tabSet.size;
-          if (count === 1) {
-            exclusive += bytes;
-          } else {
-            shared += bytes / count;
-          }
-        }
+      for (const { tab, exclusive, shared } of tabs) {
         const idle = Math.max(0, Math.floor((now - tab.lastAccessed) / 1000));
         rows.push(
           Math.min(idle || 0, 0xffffffff),

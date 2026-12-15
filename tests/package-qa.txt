@@ -1,0 +1,176 @@
+CASE_pkg_64
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 828
+GROUP browser 1 195.8 93
+GROUP extension 1 35.3 32
+GROUP preallocated 1 13.1 30
+GROUP rdd 1 5.9 9
+GROUP utility 1 4.6 7
+GROUP webIsolated 5 417.7 155
+GPU 0 0.0 0.0
+LOADED [10, 672.5, 918.7, 326] CPU_ms 6395
+HEAP {'heap-allocated': 548.2, 'network': 0.0, 'images': 20.9, 'storage': 8.0, 'gfx': 78.2, 'layout': 7.6, 'ghosts': 0, 'window-objects': 346.5, 'js-non-window': 97.8, 'dom': 0.9, 'workers': 2.3}
+SWITCH 100 11.22 16.31 20.61
+ACTIVE [10, 661.3, 878.4, 326] CPU_ms 10167
+PENDING [1, 2, 3]
+GROUP browser 1 189.0 89
+GROUP extension 1 28.6 32
+GROUP preallocated 1 13.2 32
+GROUP rdd 1 6.0 9
+GROUP utility 1 4.8 9
+GROUP webIsolated 2 167.6 66
+GPU 0 0.0 0.0
+IDLE [7, 409.1, 572.9, 237] CPU_ms 9092
+HEAP_IDLE {'heap-allocated': 329.5, 'network': 0.0, 'images': 8.9, 'storage': 7.8, 'gfx': 78.6, 'layout': 5.4, 'ghosts': 0, 'window-objects': 145.0, 'js-non-window': 59.0, 'dom': 0.8, 'workers': 2.3}
+RESTORED 1 312
+RESTORED 2 375
+RESTORED 3 391
+PASS
+CASE_base21_64
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+PREFS ['20261215011515', 1, True, 1, 1, 2, 30000, True]
+READY_MS 719
+LOADED [11, 734.4, 995.5, 370] CPU_ms 6712
+SWITCH 100 20.53 28.11 39.81
+ACTIVE [11, 712.4, 948.0, 370] CPU_ms 12792
+PENDING []
+IDLE [11, 705.4, 928.7, 377] CPU_ms 13169
+PASS
+CASE_pkg_32
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 578
+GROUP browser 1 194.6 93
+GROUP extension 1 34.8 32
+GROUP preallocated 1 13.1 30
+GROUP rdd 1 5.8 9
+GROUP utility 1 4.6 7
+GROUP webIsolated 5 260.7 155
+GPU 0 0.0 0.0
+LOADED [10, 513.6, 758.8, 326] CPU_ms 6156
+HEAP {'heap-allocated': 390.9, 'gfx': 78.2, 'ghosts': 0, 'window-objects': 187.5, 'js-non-window': 93.7, 'layout': 7.6, 'network': 0.0, 'storage': 8.0, 'images': 20.9, 'dom': 0.9, 'workers': 2.3}
+SWITCH 100 18.35 26.57 36.55
+ACTIVE [10, 495.5, 703.2, 326] CPU_ms 12158
+PENDING []
+GROUP browser 1 187.2 89
+GROUP extension 1 28.2 32
+GROUP preallocated 1 13.4 32
+GROUP rdd 1 5.9 9
+GROUP utility 1 4.8 9
+GROUP webIsolated 5 256.2 165
+GPU 0 0.0 0.0
+IDLE [10, 495.7, 698.9, 336] CPU_ms 12442
+HEAP_IDLE {'heap-allocated': 381.6, 'gfx': 79.7, 'ghosts': 0, 'window-objects': 183.4, 'js-non-window': 62.4, 'layout': 8.1, 'network': 0.0, 'storage': 7.8, 'images': 20.9, 'dom': 0.8, 'workers': 2.3}
+PASS
+CASE_pkg_360
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 750
+LOADED [10, 2135.2, 2403.8, 327] CPU_ms 6307
+SWITCH 100 18.08 29.62 40.0
+ACTIVE [10, 2123.2, 2359.0, 328] CPU_ms 11144
+PENDING [1, 2, 3, 4]
+IDLE [6, 614.8, 771.7, 204] CPU_ms 8938
+RESTORED 1 328
+RESTORED 2 437
+RESTORED 3 438
+RESTORED 4 468
+PASS
+CASE_pkg_8
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 579
+NAV 50 55.5 69 75
+LOADED [10, 919.3, 1382.4, 326] CPU_ms 23801
+SWITCH 100 18.15 29.19 37.85
+ACTIVE [10, 524.8, 748.6, 326] CPU_ms 29107
+PASS
+CASE_pkg_64
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 563
+LOADED [10, 675.2, 921.3, 326] CPU_ms 5912
+SWITCH 100 18.01 23.57 30.15
+ACTIVE [10, 661.1, 883.9, 326] CPU_ms 10847
+PENDING [1, 3, 4]
+IDLE [7, 407.7, 572.9, 237] CPU_ms 9776
+RESTORED 1 297
+RESTORED 3 406
+RESTORED 4 422
+PASS
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+BROWSER ['20261215012026', True, 1]
+SITE 0 [True, True, True, True, True, 0, 0, 319]
+SITE 1 [True, True, True, True, True, 23, 2, 574]
+SITE 2 [True, True, True, True, True, 9, 9, 479]
+SITE 3 [True, True, True, True, True, 1, 1, 659]
+SITE 4 [True, True, True, True, True, 28, 7, 666]
+CHECK 0 ['example.com', True, True, True, 2, 0, 'complete', 319]
+CHECK 1 ['www.mozilla.org', True, True, True, 5, 2, 'complete', 574]
+CHECK 2 ['rust-lang.org', True, True, True, 4, 9, 'complete', 479]
+CHECK 3 ['www.python.org', True, True, True, 4, 1, 'complete', 659]
+CHECK 4 ['en.wikipedia.org', True, True, True, 24, 7, 'complete', 666]
+GROUP browser 1 249.4 95
+GROUP extension 1 28.8 32
+GROUP preallocated 1 13.0 30
+GROUP rdd 1 5.8 9
+GROUP utility 2 9.6 16
+GROUP webIsolated 5 183.0 169
+GPU 0 0.0 0.0
+LIVE [11, 489.6, 710.7, 351] CPU_ms 11874
+LIVE_HEAP {'heap-allocated': 343.9, 'images': 4.8, 'layout': 10.7, 'network': 2.0, 'ghosts': 0, 'window-objects': 48.8, 'js-non-window': 85.2, 'gfx': 134.2, 'storage': 8.4, 'dom': 0.8, 'workers': 2.3}
+TABS [[False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False]]
+LIVE_END
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PASS: active, pinned, draft, editable, protected, WebRTC, beforeunload, media stream and recent tabs stayed loaded. Performance stopped the timer.
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+COLD [1, False, 0, True, 1]
+NEW [1, True, 1, True, 2]
+REUSED [1, True, 1, True, 3]
+EXPIRED [1, False, 0, True, 3]
+PERFORMANCE [0, True, 1, False, 3]
+ECO [2, False, 0, True, 4]
+PASS
+CASE_pkg_16
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 562
+GROUP browser 1 199.4 93
+GROUP extension 1 35.1 32
+GROUP preallocated 1 13.2 30
+GROUP rdd 1 5.8 9
+GROUP utility 1 4.6 7
+GROUP webIsolated 5 181.8 155
+GPU 0 0.0 0.0
+LOADED [10, 439.9, 683.8, 326] CPU_ms 5801
+HEAP {'heap-allocated': 311.6, 'gfx': 78.2, 'images': 20.9, 'layout': 7.6, 'storage': 8.0, 'network': 0.0, 'ghosts': 0, 'window-objects': 107.5, 'js-non-window': 97.0, 'dom': 0.9, 'workers': 2.3}
+SWITCH 100 18.15 25.84 30.08
+ACTIVE [10, 419.1, 626.7, 326] CPU_ms 11285
+CYCLE_1 [10, 420.2, 627.1, 326] CPU_ms 11972
+CYCLE_5 [10, 423.2, 632.2, 334] CPU_ms 14599
+CYCLE_10 [10, 427.7, 637.2, 338] CPU_ms 17781
+CYCLE_15 [10, 430.7, 643.9, 341] CPU_ms 21560
+CYCLE_20 [10, 428.4, 639.1, 334] CPU_ms 24723
+CYCLE_25 [10, 430.7, 647.7, 334] CPU_ms 28045
+GROUP browser 1 197.3 91
+GROUP extension 1 30.1 33
+GROUP preallocated 1 13.2 30
+GROUP rdd 1 5.9 9
+GROUP utility 1 4.8 8
+GROUP webIsolated 5 178.9 165
+GPU 0 0.0 0.0
+AFTER_CLOSE [10, 430.2, 638.7, 336] CPU_ms 28620
+HEAP_AFTER {'heap-allocated': 307.7, 'gfx': 83.7, 'images': 0.9, 'layout': 8.1, 'storage': 7.8, 'network': 0.0, 'ghosts': 0, 'window-objects': 103.7, 'js-non-window': 64.0, 'dom': 1.0, 'workers': 2.3}
+FINAL_TABS_UNLOADS_TIMER [5, 0, True]
+SUCCESS

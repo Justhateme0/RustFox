@@ -16,16 +16,16 @@ impl Policy {
     fn for_mode(mode: u32) -> Option<Self> {
         match mode {
             1 => Some(Self {
-                start_mib: 1024,
-                stop_mib: 896,
-                min_idle: 10 * 60,
+                start_mib: 832,
+                stop_mib: 640,
+                min_idle: 8 * 60,
                 urgent_idle: 5 * 60,
             }),
             2 => Some(Self {
-                start_mib: 704,
-                stop_mib: 576,
+                start_mib: 576,
+                stop_mib: 448,
                 min_idle: 3 * 60,
-                urgent_idle: 3 * 60,
+                urgent_idle: 2 * 60,
             }),
             _ => None,
         }
@@ -48,7 +48,7 @@ pub fn choose(mode: u32, total_mib: u32, draining: bool, rows: &[u32]) -> u32 {
         return 0;
     }
 
-    let min_idle = if total_mib >= 1536 {
+    let min_idle = if total_mib >= 1280 {
         policy.urgent_idle
     } else {
         policy.min_idle
@@ -84,7 +84,7 @@ mod tests {
     #[test]
     fn thresholds_and_hysteresis() {
         let rows = tabs(20);
-        for (mode, start, stop) in [(1, 1024, 896), (2, 704, 576)] {
+        for (mode, start, stop) in [(1, 832, 640), (2, 576, 448)] {
             assert_eq!(choose(mode, start - 1, false, &rows), 0);
             assert_eq!(choose(mode, start, false, &rows), 20);
             assert_eq!(choose(mode, stop, true, &rows), 20);
@@ -99,8 +99,8 @@ mod tests {
         assert_eq!(choose(1, 2300, false, &rows), 0);
         assert_eq!(choose(2, 704, false, &rows), 5);
         rows[16] = 300;
-        assert_eq!(choose(1, 1535, false, &rows), 0);
-        assert_eq!(choose(1, 1536, false, &rows), 5);
+        assert_eq!(choose(1, 1279, false, &rows), 0);
+        assert_eq!(choose(1, 1280, false, &rows), 5);
         rows[16] = 600;
         assert_eq!(choose(1, 1024, false, &rows), 5);
         rows[19] = 1;
@@ -109,7 +109,7 @@ mod tests {
 
     #[test]
     fn selected_and_recent_tabs_never_lose_to_size() {
-        let rows = [86400, u32::MAX, 0, 1, 179, u32::MAX, 0, 0, 601, 0, 0, 0];
+        let rows = [86400, u32::MAX, 0, 1, 119, u32::MAX, 0, 0, 601, 0, 0, 0];
         assert_eq!(choose(2, 2400, false, &rows), 3);
         assert_eq!(choose(1, 2400, false, &rows[..8]), 0);
     }
@@ -118,6 +118,19 @@ mod tests {
     fn exclusive_memory_beats_equal_shared_memory() {
         let rows = [0, 0, 0, 1, 600, 64000, 0, 0, 600, 0, 64000, 0];
         assert_eq!(choose(2, 2000, false, &rows), 2);
+    }
+
+    #[test]
+    fn moderate_pressure_respects_the_grace_period() {
+        let mut rows = [0, 0, 0, 1, 479, 80000, 0, 0];
+        assert_eq!(choose(1, 950, false, &rows), 0);
+        rows[4] = 480;
+        assert_eq!(choose(1, 950, false, &rows), 2);
+        rows[4] = 120;
+        assert_eq!(choose(2, 1279, false, &rows), 0);
+        assert_eq!(choose(2, 1280, false, &rows), 2);
+        rows[7] = 1;
+        assert_eq!(choose(2, 1280, false, &rows), 0);
     }
 
     #[test]

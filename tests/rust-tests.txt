@@ -1,0 +1,10 @@
+
+running 6 tests
+test tests::exclusive_memory_beats_equal_shared_memory ... ok
+test tests::five_tabs_get_age_based_protection ... ok
+test tests::moderate_pressure_respects_the_grace_period ... ok
+test tests::never_discard_the_only_tab ... ok
+test tests::selected_and_recent_tabs_never_lose_to_size ... ok
+test tests::thresholds_and_hysteresis ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

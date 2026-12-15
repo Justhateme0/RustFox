@@ -1,0 +1,10 @@
+MODE ['eco', True]
+MODE ['performance', False]
+MODE ['balanced', True]
+MANUAL [4, True]
+PASS
+PASS: active, pinned, draft, editable, protected, WebRTC, beforeunload, media stream and recent tabs stayed loaded. Performance stopped the timer.
+VERSION 0.2.1
+PRIVATE_FILTER [True, ['about:unloads'], True]
+PASS
+SUCCESS

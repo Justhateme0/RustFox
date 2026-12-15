@@ -1,0 +1,13 @@
+{
+  "name": "rustfox-tour",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.2",
+    "@fontsource/manrope": "5.2.8"
+  }
+}

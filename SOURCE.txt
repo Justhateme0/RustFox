@@ -1,8 +1,8 @@
-RustFox 0.2.0 for Windows x64
+RustFox 0.2.1 for Windows x64
 Build and interface by #liquidated
 
 Source code for this release
-https://github.com/Justhateme0/RustFox/tree/v0.2.0
+https://github.com/Justhateme0/RustFox/tree/v0.2.1
 
 Firefox source tree
 https://github.com/mozilla-firefox/firefox/tree/a032356c115b51a4e98c62fa6dbb313abd4700f5

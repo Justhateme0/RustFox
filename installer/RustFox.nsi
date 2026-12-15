@@ -8,17 +8,17 @@ RequestExecutionLevel user
 !define APPKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\RustFox"
 !define BRAND "..\overlay\browser\branding\unofficial"
 Name "RustFox"
-OutFile "..\dist\RustFox-0.2.0-win64-setup.exe"
+OutFile "..\dist\RustFox-0.2.1-win64-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\RustFox"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 SetDatablockOptimize on
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
-VIProductVersion "0.2.0.0"
+VIProductVersion "0.2.1.0"
 VIAddVersionKey "ProductName" "RustFox"
 VIAddVersionKey "FileDescription" "RustFox Setup"
-VIAddVersionKey "FileVersion" "0.2.0"
+VIAddVersionKey "FileVersion" "0.2.1"
 VIAddVersionKey "CompanyName" "#liquidated"
 VIAddVersionKey "LegalCopyright" "RustFox by #liquidated | Mozilla contributors | MPL 2.0"
 !define MUI_ICON "${BRAND}\firefox.ico"
@@ -28,8 +28,8 @@ VIAddVersionKey "LegalCopyright" "RustFox by #liquidated | Mozilla contributors 
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "${BRAND}\wizHeader.bmp"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "RustFox 0.2.0"
-!define MUI_WELCOMEPAGE_TEXT "Браузер для Windows x64 от #liquidated.$\r$\n$\r$\nВ этой предварительной версии интерфейс на английском языке. Обновления устанавливаются вручную со страницы релизов GitHub.$\r$\n$\r$\nУстановка для текущего пользователя в $INSTDIR. Для RustFox будет создан отдельный профиль. Ваши данные Firefox останутся на месте."
+!define MUI_WELCOMEPAGE_TITLE "RustFox 0.2.1"
+!define MUI_WELCOMEPAGE_TEXT "Браузер для Windows x64 от #liquidated.$\r$\n$\r$\nИнтерфейс браузера на английском языке. Режимы экономии памяти доступны на странице about:unloads.$\r$\n$\r$\nУстановка для текущего пользователя в $INSTDIR. RustFox использует свой профиль. Ваши данные Firefox останутся на месте."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN
@@ -62,7 +62,7 @@ FunctionEnd
 
 Section "RustFox"
   SetOutPath "$INSTDIR"
-  File /r "..\work\payload\*.*"
+  File /r "..\work\021\payload\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$APPDATA\RustFox\Profile"
   CreateDirectory "$SMPROGRAMS\RustFox"
@@ -72,7 +72,7 @@ Section "RustFox"
     CreateShortcut "$DESKTOP\RustFox.lnk" "$INSTDIR\firefox.exe" '-profile "$APPDATA\RustFox\Profile"' "$INSTDIR\firefox.exe" 0 SW_SHOWNORMAL "" "RustFox by #liquidated"
   skipDesktop:
   WriteRegStr HKCU "${APPKEY}" "DisplayName" "RustFox"
-  WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "0.2.0"
+  WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "0.2.1"
   WriteRegStr HKCU "${APPKEY}" "Publisher" "#liquidated"
   WriteRegStr HKCU "${APPKEY}" "DisplayIcon" "$INSTDIR\firefox.exe,0"
   WriteRegStr HKCU "${APPKEY}" "InstallLocation" "$INSTDIR"
@@ -98,7 +98,7 @@ Section "Uninstall"
   ClearErrors
   Delete "$INSTDIR\firefox.exe"
   IfErrors locked
-  !include "..\work\remove-files.nsh"
+  !include "..\work\021\remove-files.nsh"
   ClearErrors
   ShellLink::GetShortCutTarget "$DESKTOP\RustFox.lnk"
   Pop $0

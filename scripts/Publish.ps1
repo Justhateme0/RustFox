@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^\d+\.\d+\.\d+(-[a-zA-Z0-9.]+)?$')]
-    [string] $Version = '0.2.0',
+    [string] $Version = '0.2.1',
+    [switch] $PreRelease,
     [switch] $VerifyOnly
 )
 
@@ -13,7 +14,9 @@ $repo = 'Justhateme0/RustFox'
 $tag = "v$Version"
 $installer = Get-Item -LiteralPath "$root/dist/RustFox-$Version-win64-setup.exe"
 $sums = Get-Item -LiteralPath "$root/dist/SHA256SUMS.txt"
-$artifacts = @($installer, $sums)
+$video = Get-Item -LiteralPath "$root/dist/RustFox-$Version-tour.mp4"
+$artifacts = @($installer, $video, $sums)
+if ($Version.Contains('-') -and !$PreRelease) { throw 'Use -PreRelease for a version with a suffix' }
 
 function Invoke-ReleaseCommand {
     param([string] $Program, [string[]] $Arguments)
@@ -53,8 +56,8 @@ function Assert-ReleaseAsset($Asset, $File) {
 }
 
 function Test-ReleaseFiles($Record) {
-    if (!$Record -or !$Record.prerelease -or $Record.tag_name -ne $tag -or $Record.assets.Count -ne 2) {
-        throw "Expected a pre-release for $tag with exactly two assets"
+    if (!$Record -or $Record.prerelease -ne $PreRelease.IsPresent -or $Record.tag_name -ne $tag -or $Record.assets.Count -ne $artifacts.Count) {
+        throw "Unexpected release type, tag or asset count for $tag"
     }
     foreach ($file in $artifacts) {
         $asset = $Record.assets | Where-Object name -eq $file.Name
@@ -62,9 +65,12 @@ function Test-ReleaseFiles($Record) {
     }
 }
 
-$hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-if ((Get-Content $sums.FullName -Raw).Trim() -cne "$hash  $($installer.Name)") {
-    throw 'Installer and SHA256SUMS.txt differ'
+$expected = foreach ($file in $installer, $video) {
+    $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    "$hash  $($file.Name)"
+}
+if (((Get-Content $sums.FullName) -join "`n") -cne ($expected -join "`n")) {
+    throw 'Release files and SHA256SUMS.txt differ'
 }
 if ((Invoke-ReleaseCommand gh @('api', 'user', '--jq', '.login')) -ne 'Justhateme0') {
     throw 'Switch gh to Justhateme0 first'
@@ -72,6 +78,7 @@ if ((Invoke-ReleaseCommand gh @('api', 'user', '--jq', '.login')) -ne 'Justhatem
 
 $release = Get-ReleaseRecord
 if ($VerifyOnly -or ($release -and !$release.draft)) {
+    if (!$release -or $release.draft) { throw "No published release for $tag" }
     Test-ReleaseFiles $release
     Write-Output "Verified $tag (draft=$($release.draft)) $($release.html_url)"
     return
@@ -100,11 +107,11 @@ try {
         Invoke-ReleaseCommand gh @(
             'release', 'create', $tag, '--repo', $repo, '--verify-tag',
             '--target', $commit, '--title', "RustFox $tag", '--notes-file', "$root/RELEASE.md",
-            '--draft', '--prerelease', '--latest=false'
+            '--draft', "--prerelease=$($PreRelease.IsPresent.ToString().ToLowerInvariant())"
         )
         $release = Wait-ReleaseRecord -Draft $true
     }
-    if (!$release -or !$release.draft -or !$release.prerelease) { throw 'Expected a pre-release draft' }
+    if (!$release -or !$release.draft -or $release.prerelease -ne $PreRelease.IsPresent) { throw 'Unexpected draft type' }
     foreach ($file in $artifacts) {
         $asset = $release.assets | Where-Object name -eq $file.Name
         if ($asset) {
@@ -113,14 +120,15 @@ try {
             Invoke-ReleaseCommand gh @('release', 'upload', $tag, $file.FullName, '--repo', $repo)
         }
     }
-    $draft = Wait-ReleaseRecord -Draft $true -MinimumAssets 2
+    $draft = Wait-ReleaseRecord -Draft $true -MinimumAssets $artifacts.Count
     Test-ReleaseFiles $draft
     if (!$draft.draft -or $draft.id -ne $release.id) { throw 'Draft changed during upload' }
     Invoke-ReleaseCommand gh @(
         'api', '--method', 'PATCH', "repos/$repo/releases/$($draft.id)",
-        '-F', 'draft=false', '-F', 'prerelease=true', '-f', 'make_latest=false', '--silent'
+        '-F', 'draft=false', '-F', "prerelease=$($PreRelease.IsPresent.ToString().ToLowerInvariant())",
+        '-f', "make_latest=$((!$PreRelease).ToString().ToLowerInvariant())", '--silent'
     )
-    $published = Wait-ReleaseRecord -Draft $false -MinimumAssets 2
+    $published = Wait-ReleaseRecord -Draft $false -MinimumAssets $artifacts.Count
     Test-ReleaseFiles $published
     if ($published.draft) { throw 'Release is still a draft' }
     Write-Output $published.html_url

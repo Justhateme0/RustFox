@@ -1,0 +1,57 @@
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PAGE home ['about:newtab', 1360, 755, 1360, False, False, ['.logo-and-wordmark', 539, 170, 281, 81], ['.search-wrapper', 211, 280, 938, 84], ['.top-sites-list', 196, 386, 968, 115], ['.rf-clock', 41, 30, 0, 26], None, None, None]
+PAGE memory ['about:unloads', 1360, 755, 1343, False, False, None, None, None, None, ['.rf-heading', 132, 54, 1080, 46], ['.tab-table', 133, 430, 1078, 297], ['#rustfox-memory-stats', 165, 160, 611, 131]]
+MEMORY ['Private committed memory\n678 MiB\nProcesses\n9\nAuto-unloaded this session\n0\nTabs\n204 MiB\nBrowser\n365 MiB\nOther processes\n109 MiB', 6, 'balanced']
+MODE ['eco', True]
+MODE ['performance', False]
+MODE ['balanced', True]
+MANUAL [4, True]
+PAGE private ['about:privatebrowsing', 1360, 755, 1360, False, False, ['.logo-and-wordmark', 556, 85, 248, 96], None, None, None, None, None, None]
+PASS
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PAGE home ['about:newtab', 1360, 755, 1360, True, False, ['.logo-and-wordmark', 539, 170, 281, 81], ['.search-wrapper', 211, 280, 938, 84], ['.top-sites-list', 196, 386, 968, 115], ['.rf-clock', 41, 30, 0, 26], None, None, None]
+PAGE memory ['about:unloads', 1360, 755, 1343, True, False, None, None, None, None, ['.rf-heading', 132, 54, 1080, 46], ['.tab-table', 133, 430, 1078, 297], ['#rustfox-memory-stats', 165, 160, 611, 131]]
+MEMORY ['Private committed memory\n668 MiB\nProcesses\n9\nAuto-unloaded this session\n0\nTabs\n204 MiB\nBrowser\n352 MiB\nOther processes\n113 MiB', 6, 'balanced']
+MODE ['eco', True]
+MODE ['performance', False]
+MODE ['balanced', True]
+MANUAL [4, True]
+PAGE private ['about:privatebrowsing', 1360, 755, 1360, True, False, ['.logo-and-wordmark', 556, 85, 248, 96], None, None, None, None, None, None]
+PASS
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PAGE home ['about:newtab', 800, 581, 800, False, False, ['.logo-and-wordmark', 278, 170, 244, 81], ['.search-wrapper', 190, 280, 420, 84], ['.top-sites-list', 175, 386, 450, 115], ['.rf-clock', 24, 24, 0, 26], None, None, None]
+PAGE memory ['about:unloads', 800, 581, 783, False, False, None, None, None, None, ['.rf-heading', 32, 32, 719, 40], ['.tab-table', 33, 525, 717, 297], ['#rustfox-memory-stats', 53, 117, 677, 131]]
+MEMORY ['Private committed memory\n630 MiB\nProcesses\n9\nAuto-unloaded this session\n0\nTabs\n204 MiB\nBrowser\n317 MiB\nOther processes\n110 MiB', 6, 'balanced']
+MODE ['eco', True]
+MODE ['performance', False]
+MODE ['balanced', True]
+MANUAL [4, True]
+PASS
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+BROWSER ['20261215012026', True, 1]
+SITE 0 [True, True, True, True, True, 0, 0, 305]
+SITE 1 [True, True, True, True, True, 23, 2, 542]
+SITE 2 [True, True, True, True, True, 9, 9, 401]
+SITE 3 [True, True, True, True, True, 1, 1, 724]
+SITE 4 [True, True, True, True, True, 28, 7, 701]
+CHECK 0 ['example.com', True, True, True, 2, 0, 'complete', 305]
+CHECK 1 ['www.mozilla.org', True, True, True, 5, 2, 'complete', 542]
+CHECK 2 ['rust-lang.org', True, True, True, 4, 9, 'complete', 401]
+CHECK 3 ['www.python.org', True, True, True, 4, 1, 'complete', 724]
+CHECK 4 ['en.wikipedia.org', True, True, True, 24, 7, 'complete', 701]
+GROUP browser 1 247.5 96
+GROUP extension 1 29.4 32
+GROUP preallocated 1 13.0 30
+GROUP rdd 1 6.0 9
+GROUP utility 2 9.8 16
+GROUP webIsolated 5 191.6 168
+GPU 0 0.0 0.0
+LIVE [11, 497.4, 723.2, 351] CPU_ms 11095
+LIVE_HEAP {'heap-allocated': 354.9, 'ghosts': 0, 'window-objects': 51.7, 'js-non-window': 88.7, 'layout': 10.7, 'gfx': 133.0, 'network': 2.0, 'images': 4.8, 'storage': 8.4, 'dom': 1.0, 'workers': 2.5}
+TABS [[False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False]]
+LIVE_END
+SUCCESS

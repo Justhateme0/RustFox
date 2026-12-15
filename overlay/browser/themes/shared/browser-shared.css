@@ -1837,31 +1837,31 @@ popupnotificationcontent {
 @media -moz-pref("browser.rustfox.material") and (prefers-contrast: no-preference) and (forced-colors: none) {
   :root:is([theme-in-app], :not([lwtheme])):not([privatebrowsingmode]) {
     --rustfox-primary: light-dark(#a33a12, #ffb595);
-    --rustfox-surface: light-dark(#fff8f4, #2d2421);
+    --rustfox-surface: light-dark(#fffbf7, #29242c);
     --rustfox-ink: light-dark(#34201a, #ffede6);
     --rustfox-hover: light-dark(#f8dace, #54372c);
     --toolbox-background-gradient: none;
-    --toolbox-background-color: light-dark(#f8e3d8, #211a18);
+    --toolbox-background-color: light-dark(#f6e5d9, #1e1b22);
     --toolbox-background-color-inactive: var(--toolbox-background-color);
     --toolbox-text-color: var(--rustfox-ink);
     --toolbox-text-color-inactive: var(--rustfox-ink);
     --toolbar-background-color: var(--rustfox-surface);
     --toolbar-text-color: var(--rustfox-ink);
-    --toolbarbutton-icon-fill: light-dark(#704531, #eac1ae);
+    --toolbarbutton-icon-fill: light-dark(#694638, #edd7cc);
     --toolbarbutton-icon-fill-hover: var(--rustfox-primary);
     --toolbarbutton-hover-background: var(--rustfox-hover);
     --toolbarbutton-active-background: light-dark(#ffc5a9, #71412c);
     --toolbarbutton-border-radius: 50%;
     --tab-background-color-selected: var(--rustfox-surface);
     --tab-text-color-selected: var(--rustfox-ink);
-    --tab-border-radius: 16px;
+    --tab-border-radius: 12px;
     --tab-border-color-selected-leading: transparent;
     --tab-border-color-selected-trailing: transparent;
-    --tab-box-shadow-selected: 0 1px 3px #4e1b0b21;
+    --tab-box-shadow-selected: 0 1px 4px #4e1b0b21, inset 0 -2px light-dark(#d76226, #ffac78);
     --chrome-content-separator-color: light-dark(#edd8cb, #44332b);
     --toolbar-field-text-color: var(--rustfox-ink);
     --toolbar-field-text-color-focus: var(--rustfox-ink);
-    --toolbar-field-border-color: transparent;
+    --toolbar-field-border-color: light-dark(#eadbd0, #4c434d);
     --toolbar-field-border-color-focus: var(--rustfox-primary);
     --focus-outline-color: var(--rustfox-primary);
     --panel-background-color: var(--rustfox-surface);
@@ -1874,7 +1874,7 @@ popupnotificationcontent {
     --arrowpanel-menuitem-border-radius: 12px;
 
     #urlbar {
-      --urlbar-background-color: light-dark(#f6e8df, #42332d);
+      --urlbar-background-color: light-dark(#f6eee8, #3c353d);
       --urlbar-background-color-focus: var(--rustfox-surface);
       --urlbar-background-border-radius: 22px;
       --urlbar-box-bgcolor: var(--rustfox-hover);

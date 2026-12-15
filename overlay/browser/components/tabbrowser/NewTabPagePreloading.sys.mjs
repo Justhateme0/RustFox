@@ -18,6 +18,9 @@ const lazy = XPCOMUtils.declareLazy({
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
 });
 
+const recentRequests = new WeakMap();
+const PRELOAD_LIFETIME = 45000;
+
 export let NewTabPagePreloading = {
   // Maximum number of instances of a given page we'll preload at any time.
   // Because we preload about:newtab for normal windows, and about:privatebrowsing
@@ -99,13 +102,25 @@ export let NewTabPagePreloading = {
     return newBrowser;
   },
 
+  releaseUnused(window, now) {
+    if (
+      window.gBrowser?.preloadedBrowser &&
+      now - (recentRequests.get(window) ?? 0) >= PRELOAD_LIFETIME
+    ) {
+      this.removePreloadedBrowser(window);
+    }
+  },
+
   maybeCreatePreloadedBrowser(window) {
+    const mode = Services.prefs.getStringPref("browser.rustfox.memory.mode", "");
     // If we're not enabled, have already got one, are in a popup window, or the
     // window is minimized / occluded, don't bother creating a preload browser -
     // there's no point.
     if (
       !this.enabled ||
-      Services.prefs.getStringPref("browser.rustfox.memory.mode", "") === "eco" ||
+      mode === "eco" ||
+      (mode === "balanced" &&
+        Date.now() - (recentRequests.get(window) ?? 0) >= PRELOAD_LIFETIME) ||
       window.gBrowser.preloadedBrowser ||
       !window.toolbar.visible ||
       window.document.hidden
@@ -153,8 +168,11 @@ export let NewTabPagePreloading = {
     this.browserCounts[countKey]++;
   },
 
-  getPreloadedBrowser(window) {
-    if (!this.enabled) {
+  getPreloadedBrowser(window, consuming = true) {
+    if (consuming) {
+      recentRequests.set(window, Date.now());
+    }
+    if (!this.enabled && consuming) {
       return null;
     }
 
@@ -183,7 +201,7 @@ export let NewTabPagePreloading = {
   },
 
   removePreloadedBrowser(window) {
-    let browser = this.getPreloadedBrowser(window);
+    let browser = this.getPreloadedBrowser(window, false);
     if (browser) {
       window.gBrowser.getPanel(browser).remove();
     }

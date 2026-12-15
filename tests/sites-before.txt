@@ -1,0 +1,35 @@
+mozversion INFO | application_buildid: 20261215022103
+mozversion INFO | platform_buildid: 20261215022103
+COLD [1, False, 0, True, 1]
+NEW [1, True, 1, True, 2]
+REUSED [1, True, 1, True, 3]
+EXPIRED [1, False, 0, True, 3]
+PERFORMANCE [0, True, 1, False, 3]
+ECO [2, False, 0, True, 4]
+PASS
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+BROWSER ['20261215011515', True, 1]
+SITE 0 [True, True, True, True, True, 0, 0, 326]
+SITE 1 [True, True, True, True, True, 23, 2, 522]
+SITE 2 [True, True, True, True, True, 9, 9, 491]
+SITE 3 [True, True, True, True, True, 1, 1, 685]
+SITE 4 [True, True, True, True, True, 28, 7, 704]
+CHECK 0 ['example.com', True, True, True, 2, 0, 'complete', 326]
+CHECK 1 ['www.mozilla.org', True, True, True, 5, 2, 'complete', 522]
+CHECK 2 ['rust-lang.org', True, True, True, 4, 9, 'complete', 491]
+CHECK 3 ['www.python.org', True, True, True, 4, 1, 'complete', 685]
+CHECK 4 ['en.wikipedia.org', True, True, True, 24, 7, 'complete', 704]
+GROUP browser 1 259.6 104
+GROUP extension 1 29.6 32
+GROUP preallocated 1 13.1 30
+GROUP privilegedabout 1 46.3 33
+GROUP rdd 1 6.0 9
+GROUP utility 2 9.8 16
+GROUP webIsolated 5 182.3 170
+GPU 0 0.0 0.0
+LIVE [12, 546.6, 781.9, 394] CPU_ms 10586
+LIVE_HEAP {'heap-allocated': 370.1, 'network': 1.1, 'layout': 11.7, 'ghosts': 0, 'window-objects': 57.2, 'js-non-window': 92.9, 'images': 13.7, 'gfx': 133.3, 'storage': 8.4, 'dom': 0.8, 'workers': 2.3}
+TABS [[False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False], [False, False, True, False]]
+LIVE_END
+SUCCESS

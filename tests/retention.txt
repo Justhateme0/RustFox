@@ -1,0 +1,26 @@
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+PREFS ['20261215012026', 1, True, 1, 1, 2, 20000, False]
+READY_MS 563
+GROUP browser 1 199.4 93
+GROUP extension 1 35.8 32
+GROUP preallocated 1 13.0 30
+GROUP rdd 1 5.8 9
+GROUP utility 1 4.7 7
+GROUP webIsolated 5 180.8 155
+GPU 0 0.0 0.0
+LOADED [10, 439.4, 680.6, 326] CPU_ms 6498
+HEAP {'heap-allocated': 311.1, 'gfx': 78.2, 'layout': 7.6, 'storage': 8.0, 'images': 20.9, 'ghosts': 0, 'window-objects': 107.4, 'js-non-window': 96.6, 'network': 0.0, 'dom': 0.9, 'workers': 2.3}
+SWITCH 100 18.22 23.77 28.61
+ACTIVE [10, 416.5, 621.3, 326] CPU_ms 12209
+BATCH_10 [10, 430.0, 643.3, 329] CPU_ms 18599
+BATCH_20 [10, 432.5, 653.6, 336] CPU_ms 24722
+BATCH_30 [10, 437.1, 658.8, 336] CPU_ms 30904
+COOLDOWN_15 [10, 430.4, 636.0, 337] CPU_ms 31877
+COOLDOWN_HEAP_15 {'heap-allocated': 310.5, 'gfx': 83.7, 'layout': 8.1, 'storage': 7.7, 'images': 0.9, 'ghosts': 0, 'window-objects': 103.7, 'js-non-window': 67.4, 'network': 0.0, 'dom': 1.4, 'workers': 2.3}
+REACHABLE [300, 0, 5, 0]
+COOLDOWN_60 [10, 424.4, 628.9, 336] CPU_ms 32366
+COOLDOWN_HEAP_60 {'heap-allocated': 305.8, 'gfx': 83.7, 'layout': 8.1, 'storage': 7.7, 'images': 0.9, 'ghosts': 0, 'window-objects': 103.5, 'js-non-window': 62.0, 'network': 0.0, 'dom': 0.8, 'workers': 2.3}
+REACHABLE [300, 0, 5, 0]
+PASS
+SUCCESS

@@ -1,0 +1,6 @@
+mozversion INFO | application_buildid: 20261215134036
+mozversion INFO | platform_buildid: 20261215134036
+VERSION 0.2.1
+PRIVATE_FILTER [True, ['about:unloads'], True]
+PASS
+SUCCESS

@@ -1,0 +1,35 @@
+CASE_next_64
+mozversion INFO | application_buildid: 20261215022103
+mozversion INFO | platform_buildid: 20261215022103
+PREFS ['20261215012026', 2, True, 1, 1, 2, 20000, False]
+READY_MS 531
+GROUP browser 1 195.4 93
+GROUP extension 1 33.4 32
+GROUP preallocated 1 13.0 30
+GROUP rdd 1 5.9 9
+GROUP utility 1 4.7 7
+GROUP webIsolated 5 417.4 155
+GPU 0 0.0 0.0
+LOADED [10, 669.7, 889.4, 326] CPU_ms 5258
+HEAP {'heap-allocated': 546.1, 'gfx': 78.2, 'layout': 7.6, 'network': 0.0, 'images': 20.9, 'ghosts': 0, 'window-objects': 346.5, 'js-non-window': 84.5, 'storage': 7.7, 'dom': 0.8, 'workers': 2.3}
+SWITCH 100 18.85 33.72 61.63
+ACTIVE [10, 665.5, 881.4, 326] CPU_ms 10149
+PENDING [1, 2, 3, 4]
+GROUP browser 1 193.1 89
+GROUP extension 1 28.4 30
+GROUP preallocated 1 13.1 29
+GROUP rdd 1 6.2 9
+GROUP utility 1 4.9 7
+GROUP webIsolated 1 84.6 30
+GPU 0 0.0 0.0
+IDLE [6, 330.3, 478.3, 194] CPU_ms 10077
+HEAP_IDLE {'heap-allocated': 260.7, 'gfx': 78.1, 'layout': 4.5, 'network': 0.0, 'images': 0.9, 'ghosts': 0, 'window-objects': 78.9, 'js-non-window': 56.0, 'storage': 7.9, 'dom': 0.8, 'workers': 2.3}
+RESTORED 1 266
+RESTORED 2 391
+RESTORED 3 390
+RESTORED 4 391
+PASS
+mozversion INFO | application_buildid: 20261215022103
+mozversion INFO | platform_buildid: 20261215022103
+PASS: active, pinned, draft, editable, protected, WebRTC, beforeunload, media stream and recent tabs stayed loaded. Performance stopped the timer.
+SUCCESS

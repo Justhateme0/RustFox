@@ -5,16 +5,16 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$stage = Join-Path $Firefox 'obj-firefox/dist/rustfox-02-final'
-$work = Join-Path $root 'work'
+$stage = Join-Path $Firefox 'obj-firefox/dist/rustfox-021'
+$work = Join-Path $root 'work/021'
 $payload = Join-Path $work 'payload'
 $dist = Join-Path $root 'dist'
-$tag = 'RustFox-0.2.0-win64'
+$tag = 'RustFox-0.2.1-win64'
 $exe = Join-Path $dist "$tag-setup.exe"
 $plugins = Join-Path (Resolve-Path $Firefox) 'other-licenses/nsis/Plugins'
 $nsis = Join-Path $MozState 'nsis/makensis.exe'
 if ((git -C $Firefox rev-parse HEAD) -ne (Get-Content "$root/UPSTREAM" -Raw).Trim()) { throw 'Unexpected Firefox revision' }
-if (Test-Path $payload) { throw 'Move the previous work/payload directory before rebuilding.' }
+if (Test-Path $payload) { throw 'Move the previous work/021/payload directory before rebuilding.' }
 if (Test-Path $exe) { throw 'Archive the previous installer before rebuilding.' }
 foreach ($name in 'firefox.exe','xul.dll','omni.ja','browser/omni.ja','application.ini','platform.ini') {
     if (!(Test-Path "$stage/$name" -PathType Leaf)) { throw "Missing $name in staged build" }

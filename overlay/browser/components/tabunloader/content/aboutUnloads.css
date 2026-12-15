@@ -1,0 +1,368 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+body {
+  --rf-canvas: Canvas;
+  --rf-ink: CanvasText;
+  --rf-surface: Canvas;
+  --rf-soft: Canvas;
+  --rf-primary: LinkText;
+  --rf-action: ButtonText;
+  --rf-action-text: ButtonFace;
+  --rf-dim: CanvasText;
+  --rf-line: ButtonBorder;
+  --rf-tabs: LinkText;
+  --rf-parent: CanvasText;
+  --rf-other: GrayText;
+  display: block;
+  background: var(--rf-canvas);
+  color: var(--rf-ink);
+  padding: clamp(18px, 4vw, 56px);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (prefers-contrast: no-preference) and (forced-colors: none) {
+  body {
+    --rf-canvas: light-dark(#fff9f4, #1d1b20);
+    --rf-ink: light-dark(#342620, #fff4ed);
+    --rf-surface: light-dark(#fff, #2b282e);
+    --rf-soft: light-dark(#fff0e4, #423330);
+    --rf-primary: light-dark(#963608, #ffae79);
+    --rf-action: light-dark(#ac410e, #ffaf7c);
+    --rf-action-text: light-dark(white, #411904);
+    --rf-dim: light-dark(#736057, #c9bab7);
+    --rf-line: light-dark(#efdfd3, #494047);
+    --rf-tabs: light-dark(#e96620, #ff955d);
+    --rf-parent: light-dark(#526b9e, #9fbaff);
+    --rf-other: light-dark(#ac9889, #968889);
+    --focus-outline-color: var(--rf-primary);
+  }
+}
+
+main {
+  max-width: 1080px;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, p {
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, strong, b {
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+p, footer, .rf-legend, .rf-totals span, details {
+  font-size: 14px;
+  color: var(--rf-dim);
+}
+
+header, footer, .control-panel, .rf-legend, .rf-totals,
+.rf-legend div, .rf-choice, label, #rustfox-refresh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+footer, .control-panel, .rf-legend, .rf-totals {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.rf-heading {
+  margin-block-end: 24px;
+}
+
+main button {
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--rf-line);
+  background: var(--rf-surface);
+  color: var(--rf-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#rustfox-refresh {
+  margin-inline-start: auto;
+  gap: 8px;
+}
+
+#button-unload:enabled, .rf-choice label:has(:checked) {
+  background: var(--rf-action);
+  color: var(--rf-action-text);
+  border-color: var(--rf-action);
+}
+
+main button:enabled:hover, .rf-choice label:hover {
+  box-shadow: inset 0 0 0 30px color-mix(in srgb, currentColor 8%, transparent);
+  cursor: pointer;
+}
+
+.rf-overview, .rf-scroll {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 22px;
+}
+
+.rf-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(328px, 37%);
+  padding: clamp(20px, 2.5vw, 32px);
+  gap: 28px;
+}
+
+#rustfox-memory-stats {
+  align-self: center;
+}
+
+.rf-totals strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.rf-totals {
+  align-items: baseline;
+}
+
+.rf-totals > div {
+  display: grid;
+  gap: 6px;
+  align-self: start;
+}
+
+#rf-total {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.rf-meter {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-block: 22px 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#bar-tabs { fill: var(--rf-tabs); }
+#bar-parent { fill: var(--rf-parent); }
+#bar-other { fill: var(--rf-other); }
+
+.rf-legend div, footer label {
+  gap: 6px;
+}
+
+.rf-legend div::before {
+  content: "";
+  background: var(--rf-tabs);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+
+.rf-legend div:nth-child(2)::before { background: var(--rf-parent); }
+.rf-legend div:nth-child(3)::before { background: var(--rf-other); }
+
+b, summary, td:nth-child(2), td:nth-child(3) {
+  color: var(--rf-ink);
+}
+
+.rf-mode {
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--rf-line);
+}
+
+.rf-mode h2 {
+  font-size: 17px;
+}
+
+.rf-choice {
+  border-radius: 25px;
+  background: var(--rf-canvas);
+  border: 1px solid var(--rf-line);
+  padding: 4px;
+  gap: 0;
+  margin-block: 12px;
+  font-size: 14px;
+}
+
+.rf-choice label {
+  position: relative;
+  justify-content: center;
+  flex: 1 1 auto;
+  border-radius: 20px;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+.rf-choice input {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.rf-choice label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (forced-colors: active) {
+  .rf-choice label:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
+
+.control-panel {
+  margin-block: 32px 16px;
+}
+
+.control-panel p {
+  margin-block-start: 4px;
+}
+
+.rf-scroll {
+  overflow: auto;
+  border-radius: 18px;
+}
+
+.tab-table {
+  border-collapse: collapse;
+  width: 100%;
+  background: none;
+  color: var(--rf-dim);
+  font-size: 14px;
+}
+
+.tab-table :is(td, th) {
+  text-align: start;
+  border: none;
+  padding: 13px 20px;
+  white-space: nowrap;
+  background: none;
+}
+
+.tab-table th {
+  font-weight: 600;
+  background: var(--rf-soft);
+}
+
+.tab-table tr {
+  background: none;
+}
+
+.tab-table td {
+  border-block-start: 1px solid var(--rf-line);
+}
+
+.tab-table td:first-child {
+  width: 11%;
+}
+
+.tab-table td:first-child > span {
+  display: inline-block;
+  padding: 3px 11px;
+  background: var(--rf-soft);
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--rf-primary);
+  font-weight: 600;
+}
+
+.tab-table .protected td:first-child > span {
+  background: var(--rf-canvas);
+  color: var(--rf-dim);
+}
+
+.tab-table td:nth-child(2) {
+  width: 40%;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tab-table td:last-child {
+  white-space: normal;
+}
+
+.tab-table tbody tr:hover {
+  background: var(--rf-canvas);
+}
+
+main:not(:has(#technical:checked)) .tab-table :is(td, th):nth-child(n+5) {
+  display: none;
+}
+
+footer {
+  margin-block: 16px 24px;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  margin-block-start: 8px;
+  max-width: 78ch;
+}
+
+.top-level-process { font-weight: 600; }
+.shared-process { font-style: italic; }
+
+@media (max-width: 1040px) {
+  .rf-overview {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .rf-mode {
+    padding: 16px 0 0;
+    border-inline-start: none;
+    border-block-start: 1px solid var(--rf-line);
+  }
+
+  .rf-choice {
+    max-width: 420px;
+  }
+
+  .tab-table :is(td, th) {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .rf-overview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .rf-choice, header {
+    flex-wrap: wrap;
+  }
+
+  .rf-totals > div:first-child {
+    width: 100%;
+  }
+}

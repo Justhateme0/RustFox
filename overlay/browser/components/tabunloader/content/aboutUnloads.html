@@ -4,7 +4,7 @@
 <!doctype html>
 <html>
   <head>
-    <title data-l10n-id="about-unloads-page-title"></title>
+    <title data-l10n-id="rustfox-memory-title"></title>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src chrome:; object-src 'none'"
@@ -24,47 +24,112 @@
     <script src="chrome://browser/content/tabunloader/aboutUnloads.js"></script>
   </head>
   <body>
-    <h1 data-l10n-id="about-unloads-page-title"></h1>
-    <p id="rustfox-memory-stats" aria-live="polite"></p>
-    <button id="rustfox-refresh" data-l10n-id="rustfox-refresh"></button>
-    <p data-l10n-id="about-unloads-intro"></p>
-    <p data-l10n-id="about-unloads-learn-more">
-      <a
-        data-l10n-name="doc-link"
-        href="https://source.firefox.dev/docs/browser/components/tabbrowser/docs/tab-unloading.html"
-      >
-      </a>
-    </p>
-    <div class="control-panel">
-      <div><span id="label-last-updated"></span></div>
-      <button
-        id="button-unload"
-        data-l10n-id="about-unloads-button-unload"
-      ></button>
-    </div>
-    <table class="tab-table">
-      <thead>
-        <tr>
-          <th data-l10n-id="about-unloads-column-priority" />
-          <th data-l10n-id="about-unloads-column-host" />
-          <th data-l10n-id="about-unloads-column-last-accessed" />
-          <th data-l10n-id="about-unloads-column-weight" />
-          <th data-l10n-id="about-unloads-column-sortweight" />
-          <th data-l10n-id="about-unloads-column-memory" />
-          <th data-l10n-id="about-unloads-column-processes" />
-        </tr>
-      </thead>
-      <tbody>
-        <tr id="no-unloadable-tab-message">
-          <td data-l10n-id="about-unloads-no-unloadable-tab" colspan="8"></td>
-        </tr>
-      </tbody>
-    </table>
-
+    <main>
+      <header class="rf-heading">
+        <img src="chrome://branding/content/icon64.png" width="40" height="40" alt="" />
+        <h1 data-l10n-id="rustfox-memory-title"></h1>
+        <button id="rustfox-refresh">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M14 2v4h-4M14 6a6.2 6.2 0 1 0 0 4" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-l10n-id="rustfox-refresh"></span>
+        </button>
+      </header>
+      <p role="alert" id="rf-error" data-l10n-id="rustfox-memory-unavailable" hidden></p>
+      <section class="rf-overview">
+        <div id="rustfox-memory-stats" aria-live="polite">
+          <div class="rf-totals">
+            <div>
+              <span data-l10n-id="rustfox-memory-overview"></span>
+              <strong id="rf-total">–</strong>
+            </div>
+            <div>
+              <span data-l10n-id="rustfox-memory-processes"></span>
+              <strong id="rf-processes">–</strong>
+            </div>
+            <div>
+              <span data-l10n-id="rustfox-memory-unloaded"></span>
+              <strong id="rf-unloaded">–</strong>
+            </div>
+          </div>
+          <svg class="rf-meter" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true">
+            <rect id="bar-tabs" height="10"></rect>
+            <rect id="bar-parent" height="10"></rect>
+            <rect id="bar-other" height="10"></rect>
+          </svg>
+          <div class="rf-legend">
+            <div><span data-l10n-id="rustfox-memory-tabs"></span><b id="rf-tabs"></b></div>
+            <div><span data-l10n-id="rustfox-memory-parent"></span><b id="rf-parent"></b></div>
+            <div><span data-l10n-id="rustfox-memory-other"></span><b id="rf-other"></b></div>
+          </div>
+        </div>
+        <div class="rf-mode">
+          <div role="radiogroup" aria-labelledby="rf-mode-label">
+            <h2 id="rf-mode-label" data-l10n-id="rustfox-memory-policy"></h2>
+            <div class="rf-choice">
+              <label>
+                <input type="radio" name="mode" value="performance" />
+                <span data-l10n-id="rustfox-mode-performance"></span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="balanced" />
+                <span data-l10n-id="rustfox-mode-balanced"></span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="eco" />
+                <span data-l10n-id="rustfox-mode-eco"></span>
+              </label>
+            </div>
+          </div>
+          <p id="rf-explain" aria-live="polite"></p>
+        </div>
+      </section>
+      <section>
+        <div class="control-panel">
+          <div>
+            <h2 data-l10n-id="rustfox-memory-list"></h2>
+            <p data-l10n-id="rustfox-memory-note"></p>
+          </div>
+          <button id="button-unload" data-l10n-id="about-unloads-button-unload" disabled></button>
+        </div>
+        <div class="rf-scroll">
+          <table class="tab-table">
+            <thead>
+              <tr>
+                <th scope="col" data-l10n-id="about-unloads-column-priority"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-host"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-memory"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-last-accessed"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-weight"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-sortweight"></th>
+                <th scope="col" data-l10n-id="about-unloads-column-processes"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="no-unloadable-tab-message">
+                <td data-l10n-id="about-unloads-no-unloadable-tab" colspan="7"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer>
+          <label><input id="technical" type="checkbox" /><span data-l10n-id="rustfox-memory-details"></span></label>
+          <span id="label-last-updated"></span>
+        </footer>
+        <details>
+          <summary data-l10n-id="rustfox-memory-method"></summary>
+          <p data-l10n-id="about-unloads-intro"></p>
+          <p data-l10n-id="about-unloads-learn-more">
+            <a data-l10n-name="doc-link" href="https://source.firefox.dev/docs/browser/components/tabbrowser/docs/tab-unloading.html"></a>
+          </p>
+        </details>
+      </section>
+    </main>
     <template name="tab-table-row">
       <tr>
-        <td></td>
-        <td></td>
+        <td><span></span></td>
+        <td dir="auto"></td>
         <td></td>
         <td></td>
         <td></td>

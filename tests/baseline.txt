@@ -1,0 +1,66 @@
+CASE_base21_32
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+PREFS ['20261215011515', 1, True, 1, 1, 2, 30000, True]
+READY_MS 547
+GROUP browser 1 201.8 101
+GROUP extension 1 34.7 32
+GROUP preallocated 1 13.4 30
+GROUP privilegedabout 1 52.8 35
+GROUP rdd 1 5.8 9
+GROUP utility 1 4.7 7
+GROUP webIsolated 5 261.4 155
+GPU 0 0.0 0.0
+LOADED [11, 574.5, 843.5, 369] CPU_ms 6141
+HEAP {'heap-allocated': 424.5, 'ghosts': 0, 'window-objects': 201.3, 'js-non-window': 116.6, 'network': 0.0, 'storage': 8.0, 'gfx': 78.5, 'layout': 8.7, 'images': 29.8, 'dom': 0.9, 'workers': 2.3}
+SWITCH 100 18.11 34.83 50.87
+ACTIVE [11, 550.9, 774.0, 369] CPU_ms 11611
+PENDING []
+GROUP browser 1 194.2 97
+GROUP extension 1 28.7 32
+GROUP preallocated 1 13.8 32
+GROUP privilegedabout 1 43.1 33
+GROUP rdd 1 6.1 9
+GROUP utility 1 4.9 9
+GROUP webIsolated 5 257.0 165
+GPU 0 0.0 0.0
+IDLE [11, 547.8, 764.8, 377] CPU_ms 11924
+HEAP_IDLE {'heap-allocated': 406.1, 'ghosts': 0, 'window-objects': 192.9, 'js-non-window': 70.6, 'network': 0.0, 'storage': 7.8, 'gfx': 80.5, 'layout': 9.1, 'images': 29.9, 'dom': 0.8, 'workers': 2.3}
+PASS
+CASE_base21_64
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+PREFS ['20261215011515', 1, True, 1, 1, 2, 30000, True]
+READY_MS 516
+LOADED [11, 732.2, 1004.2, 369] CPU_ms 6259
+SWITCH 100 17.66 37.41 58.95
+ACTIVE [11, 713.4, 948.3, 369] CPU_ms 10793
+PENDING []
+IDLE [11, 706.7, 927.9, 378] CPU_ms 11111
+PASS
+CASE_base21_360
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+PREFS ['20261215011515', 1, True, 1, 1, 2, 30000, True]
+READY_MS 765
+LOADED [11, 2213.7, 2471.6, 369] CPU_ms 7239
+SWITCH 100 22.41 38.09 43.66
+ACTIVE [11, 2191.9, 2425.7, 369] CPU_ms 11890
+PENDING [1, 2, 3, 4]
+IDLE [7, 671.4, 835.3, 246] CPU_ms 9629
+RESTORED 1 453
+RESTORED 2 406
+RESTORED 3 422
+RESTORED 4 422
+PASS
+CASE_base21_8
+mozversion INFO | application_buildid: 20261215012026
+mozversion INFO | platform_buildid: 20261215012026
+PREFS ['20261215011515', 1, True, 1, 1, 2, 30000, True]
+READY_MS 516
+NAV 50 52.0 55 55
+LOADED [11, 1080.3, 1614.0, 369] CPU_ms 19826
+SWITCH 100 18.08 35.82 59.98
+ACTIVE [11, 625.0, 865.7, 369] CPU_ms 24659
+PASS
+SUCCESS

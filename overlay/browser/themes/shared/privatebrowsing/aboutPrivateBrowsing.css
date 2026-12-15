@@ -826,7 +826,32 @@ content-search-handoff-ui {
 
   @media (prefers-contrast: no-preference) and (forced-colors: none) {
     html.private {
-      --background-color-canvas: light-dark(#f8efff, #241b2d);
+      --background-color-canvas: light-dark(#f8efff, #191629);
+      background-image: radial-gradient(ellipse at 50% 20%, light-dark(#e6ddff, #392859), transparent 74%);
+
+      .nova-subheader {
+        text-align: center;
+        text-wrap: balance;
+      }
+
+      .logo-and-wordmark {
+        margin-block-start: clamp(24px, 6vh, 75px);
+      }
+
+      .info-border {
+        padding-block-end: 32px;
+      }
+
+      .nova-tagline {
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .promo.below-search {
+        border-radius: 1.4rem;
+        background-color: light-dark(#fffbff, #312940);
+        border-color: light-dark(#ddd1f5, #574669);
+      }
       --card-background-color: light-dark(#fffbff, #352940);
       --card-border-radius: 20px;
       --button-border-radius: 20px;

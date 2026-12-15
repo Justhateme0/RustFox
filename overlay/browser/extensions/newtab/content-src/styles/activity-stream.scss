@@ -249,6 +249,10 @@ panel-list:not(:defined) {
 
 // stylelint-enable no-invalid-position-at-import-rule
 
+.rf-clock {
+  display: none;
+}
+
 @media (-moz-pref("browser.rustfox.material")) and (prefers-contrast: no-preference) and (forced-colors: none) {
   :root:not([lwt-newtab], .lightWallpaper, .darkWallpaper) {
     --newtab-background-color: light-dark(#fdefe6, #261b17);
@@ -269,6 +273,50 @@ panel-list:not(:defined) {
       background-color: light-dark(#fdefe6, #261b17);
     }
 
+    #root {
+      background-image: linear-gradient(160deg, light-dark(#fffaf3, #1d1b25), transparent 62%),
+        linear-gradient(to bottom, light-dark(#ffdbc2, #382735), transparent 64%);
+      isolation: isolate;
+    }
+
+    @media (min-width: 720px) and (min-height: 580px) {
+      .rf-clock {
+        position: absolute;
+        min-inline-size: max-content;
+        white-space: nowrap;
+        inset-block-start: clamp(24px, 4vh, 52px);
+        inset-inline-start: clamp(24px, 3vw, 56px);
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: light-dark(#6d4231, #eacfc3);
+        font-size: 0.94rem;
+        font-weight: 500;
+        line-height: 1.25;
+
+        svg {
+          color: light-dark(#be470d, #ffae79);
+          flex: none;
+          width: 1.6rem;
+          height: 1.6rem;
+        }
+
+        span:first-of-type {
+          color: var(--newtab-text-primary-color);
+          font-weight: 600;
+          font-size: 1.36rem;
+          letter-spacing: -0.02em;
+          font-variant-numeric: tabular-nums;
+        }
+
+        span:last-child {
+          padding-inline-start: 0.88rem;
+          margin-inline-start: 0.2rem;
+          border-inline-start: 1px solid light-dark(#e4c5b2, #665058);
+        }
+      }
+    }
+
     #root::before {
       content: "";
       position: absolute;
@@ -284,26 +332,33 @@ panel-list:not(:defined) {
       }
     }
 
+    .nova-enabled.logo-in-content .search-wrapper:not(.fixed-search) {
+      margin-block-end: 0.7rem;
+      padding-block: 0.8rem 1.3rem;
+    }
+
     .nova-enabled.logo-in-content .logo-and-wordmark {
       align-items: center;
-      margin-block-end: 1rem;
+      margin-block-end: 0.45rem;
 
       .wordmark {
-        width: clamp(8rem, 19vw, 12rem);
+        width: clamp(8rem, 19vw, 12.6rem);
         background-size: contain;
         margin-inline-start: 0.75rem;
         display: block;
       }
 
       .logo {
-        width: 5rem;
-        height: 5rem;
+        width: 5.4rem;
+        height: 5.4rem;
         background-size: contain;
       }
     }
 
     .search-wrapper moz-urlbar {
-      --toolbar-field-border-color: light-dark(#eacdbc, #604637);
+      --toolbar-field-border-color: light-dark(#edc8b3, #735149);
+      box-shadow: 0 8px 24px light-dark(#9a431414, #110b0840);
+      border-radius: 2rem;
       --toolbar-field-border-color-focus: light-dark(#ac4118, #ffb08b);
       --toolbar-field-background-color: light-dark(#fffcf9, #392b26);
       --input-background-color: light-dark(#fffcf9, #392b26);
@@ -315,12 +370,18 @@ panel-list:not(:defined) {
     }
 
     .nova-enabled .top-site-outer .tile {
-      border-radius: 1.4rem;
+      border-radius: 1.5rem;
       background-color: light-dark(#fffcfa, #3b2e28);
-      box-shadow: 0 2px 6px light-dark(#6e311514, #110b0859);
+      box-shadow: 0 3px 10px light-dark(#6e311514, #110b0859);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate 150ms ease-out, background-color 150ms ease-out;
+      }
     }
 
-    .nova-enabled .top-site-outer:hover .tile {
+    .nova-enabled .top-site-outer:is(:hover, :focus-within) .tile {
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 -3px;
+      }
       background-color: light-dark(#ffe0ce, #61402e);
     }
   }

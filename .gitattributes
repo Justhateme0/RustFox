@@ -4,3 +4,5 @@ overlay/** -text
 *.webp binary
 *.ico binary
 *.bmp binary
+*.gif binary
+*.mp4 binary
